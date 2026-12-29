@@ -1,0 +1,370 @@
+// Headings and interface text used across the site. Everything here is editable in the admin panel.
+const head = (label, title, intro = '') => ({ label, title, intro })
+
+export const copy = {
+  sections: {
+    builds: {
+      job: head('What I build', 'Four kinds of product, built end to end.', 'Each one links to a project where you can see it working.'),
+      freelance: head('What I build', 'Tell me the problem. I will build the tool.', 'Four kinds of product, each with work you can look at.'),
+    },
+    showcase: {
+      job: head('Selected work', 'Four products. Every layer built by me.', 'Real screens from the running applications.'),
+      freelance: head('Selected work', 'Work you can open and look around.', 'Real screens from the running applications.'),
+    },
+    process: {
+      job: head('How I work', 'How an idea becomes a release.', 'Six stages, and what each one leaves behind.'),
+      freelance: head('How I work', 'You always know what happens next.', 'Six stages, with something in your hands after each one.'),
+    },
+    about: {
+      job: head('About', '', ''),
+      freelance: head('About', '', ''),
+    },
+    principles: {
+      job: head('Principles', 'Four rules I do not bend.', 'Each one with the place it shows up in my work.'),
+      freelance: head('Principles', 'Four rules that protect your project.', 'Each one with the place it shows up in my work.'),
+    },
+    skills: {
+      job: head('Skills', 'The tools I build with.', 'Grouped by the part of a product they serve.'),
+      freelance: head('Skills', 'Proven tools, chosen for the job.', 'Common, well-supported technology that other developers can take over.'),
+    },
+    matrix: {
+      job: head('In practice', 'Pick a tool, see where I used it.', 'A list of skills means little without the work behind it.'),
+      freelance: head('In practice', 'Pick a tool, see what it built.', 'Every technology here is tied to a project.'),
+    },
+    github: {
+      job: head('GitHub', 'Read the code yourself.', 'The public repositories behind these projects.'),
+      freelance: head('GitHub', 'Read the code yourself.', 'The public repositories behind these projects.'),
+    },
+    experience: {
+      job: head('Experience', 'Where I work, and what I build.', 'My current role and the products behind it.'),
+      freelance: head('Experience', 'The person behind your project.', 'Websites and online stores for a company, and complete products of my own.'),
+    },
+    looking: {
+      job: head('Next role', 'The team I would like to join.'),
+      freelance: head('Next role', 'The team I would like to join.'),
+    },
+    education: {
+      job: head('Education', 'Education and continuous learning.', ''),
+      freelance: head('Education', 'Education and continuous learning.', ''),
+    },
+    resume: {
+      job: head('Resume', 'The one-page version.', ''),
+      freelance: head('Resume', 'The one-page version.', ''),
+    },
+    projects: {
+      job: head('Projects', 'Case studies, trade-offs included.', 'The problem, the design, what each decision cost and what I would improve next.'),
+      freelance: head('Work', 'Find the project closest to yours.', 'Each one shows the problem, the solution and how it was built.'),
+    },
+    services: {
+      job: head('Services', 'Services I offer.', 'Choose one to see who it suits and what is included.'),
+      freelance: head('Services', 'What do you need built, fixed or looked after?', 'Choose a service to see who it suits, what is included and work that shows it.'),
+    },
+    engagements: {
+      job: head('Ways to work', 'Where are you starting from?'),
+      freelance: head('Ways to work', 'Three ways to begin.', 'Choose the one that sounds like your situation.'),
+    },
+    testimonials: {
+      job: head('Testimonials', 'What clients say.', ''),
+      freelance: head('Testimonials', 'What clients say.', ''),
+    },
+    contact: {
+      job: head('Contact', '', ''),
+      freelance: head('Contact', '', ''),
+    },
+    changes: {
+      job: head('The idea behind each', 'The manual work each product replaces.', 'Good software starts with a job that is slow or easy to get wrong.'),
+      freelance: head('Before and after', 'Less chasing, more running the business.', 'The daily work each product is built to take over.'),
+    },
+    explore: {
+      job: head('For reviewers', 'How much time do you have?'),
+      freelance: head('Where next', 'What would help you decide?'),
+    },
+    strengths: {
+      job: head('What I bring', 'What I add to an engineering team.', 'Each point comes from something I have built.'),
+      freelance: head('Working together', 'What makes this easy for you.', 'Four things you can expect from the first week.'),
+    },
+    fit: {
+      job: head('A good match', 'Would we work well together?', 'An honest answer saves time on both sides.'),
+      freelance: head('A good match', 'Is this the right fit for you?', 'An honest answer saves time on both sides.'),
+    },
+    flow: {
+      job: head('Under the surface', 'Follow one click through the stack.', 'Choose a stop to see what happens there.'),
+      freelance: head('Under the surface', 'What happens when a customer presses a button.', 'Choose a stop to see how your data is looked after.'),
+    },
+    integrations: {
+      job: head('Connected services', 'Outside services I have wired in.', ''),
+      freelance: head('Connected services', 'Tools I can connect to your product.', ''),
+    },
+    quality: {
+      job: head('Quality', 'The bugs I design against.', 'Each safeguard comes from a working project.'),
+      freelance: head('Quality', 'The expensive mistakes, prevented.', 'Each safeguard comes from a working project.'),
+    },
+    tracks: {
+      job: head('Day to day', 'Two tracks of work, side by side.', ''),
+      freelance: head('Day to day', 'Two kinds of work, one developer.', ''),
+    },
+    start: {
+      job: head('The first month', 'How I would start in your team.', 'A plan to discuss, not a fixed rule.'),
+      freelance: head('The first weeks', 'How a project gets going.', 'The order stays the same, the pace depends on the scope.'),
+    },
+    evaluate: {
+      job: head('For interviewers', 'What you would test me on.', 'Five things hiring teams look for, each answered with work I have done.'),
+      freelance: head('Before you decide', 'Five fair questions to ask any developer.', 'And my answers, each with a project behind it.'),
+    },
+    proof: {
+      job: head('Evidence', 'Claims you can check.', 'Each one links to the work behind it.'),
+      freelance: head('Evidence', 'Do not take my word for it.', 'Each point links to the work behind it.'),
+    },
+    gallery: {
+      job: head('Screens', 'A closer look at the screens.', 'Swipe, scroll or use the arrows.'),
+      freelance: head('Screens', 'What your team and customers would see.', 'Swipe, scroll or use the arrows.'),
+    },
+    problems: {
+      job: head('Engineering decisions', 'The hard questions, and what each answer cost.', 'Every choice gives something up. Here is what I gave up, and why.'),
+      freelance: head('Hard parts', 'The problems you would never want to meet.', 'How each project deals with the moments when things go wrong.'),
+    },
+    compare: {
+      job: head('Side by side', 'The projects compared.', ''),
+      freelance: head('Side by side', 'Which one is closest to yours?', ''),
+    },
+    handover: {
+      job: head('Handover', 'What you keep at the end.'),
+      freelance: head('Handover', 'At the end, everything is yours.', 'Not only a link to it.'),
+    },
+    planner: {
+      job: head('Project planner', 'Build your brief in a minute.'),
+      freelance: head('Project planner', 'Not sure how to describe it? Start here.', 'Choose what fits. It becomes a message you can edit before sending.'),
+    },
+    needs: {
+      job: head('Getting ready', 'What helps me start quickly.', 'You do not need all of it on day one.'),
+      freelance: head('Getting ready', 'What helps me start quickly.', 'You do not need all of it on day one.'),
+    },
+    starters: {
+      job: head('Short on time?', 'Start with a ready-made message.', 'Choose one and it fills in the form for you.'),
+      freelance: head('Short on time?', 'Start with a ready-made message.', 'Choose one and it fills in the form for you.'),
+    },
+    next: {
+      job: head('After you write', 'What happens next.', ''),
+      freelance: head('After you write', 'What happens next.', ''),
+    },
+    faq: {
+      job: head('Questions', 'Quick answers for hiring teams.'),
+      freelance: head('Questions', 'What people ask before starting.'),
+    },
+  },
+
+  navigation: {
+    skip: 'Skip to content',
+    resume: 'Resume',
+    pages: { home: 'Home', about: 'About', skills: 'Skills', experience: 'Experience', projects: 'Projects', services: 'Services', testimonials: 'Testimonials', contact: 'Contact' },
+    freelancePages: { projects: 'Work' },
+    modeJob: 'Hire me full-time',
+    modeJobShort: 'Full-time',
+    modeFreelance: 'Freelance projects',
+    modeFreelanceShort: 'Freelance',
+    modeJobNote: 'Showing the view for recruiters and hiring teams',
+    modeFreelanceNote: 'Showing the view for clients and founders',
+  },
+
+  hero: {
+    greeting: { job: 'Hello, I’m', freelance: 'Founder-led studio by' },
+    unavailable: 'Currently not available',
+    layersTitle: 'How I build',
+    layers: [
+      { label: 'Interface', value: 'React · Tailwind' },
+      { label: 'API', value: 'Node.js · Express' },
+      { label: 'Data', value: 'MongoDB · Mongoose' },
+    ],
+    stitchAgain: 'Stitch it again',
+    drawAgain: 'Play again',
+    // The drawing beside the headline: up to three things that come in, and what your software makes of them.
+    launchIn: 'What comes in',
+    launchSystem: 'Your software',
+    launchLive: 'Live',
+    launchOut: 'What gets done for you',
+    launchFlow: [
+      { icon: 'cart', label: 'Orders', row: 'New order saved', done: 'Stock updated' },
+      { icon: 'calendar', label: 'Bookings', row: 'Dates confirmed', done: 'Staff informed' },
+      { icon: 'wallet', label: 'Payments', row: 'Payment matched', done: 'Invoice sent' },
+    ],
+  },
+
+  labels: {
+    ribbon: 'Kinds of work',
+    before: 'Before',
+    after: 'Now',
+    goodFit: 'A good match if',
+    badFit: 'Probably not if',
+    checkIt: 'See the evidence',
+    usedIn: 'Used in',
+    project: 'Project',
+    live: 'Live site',
+    notLive: 'Not public yet',
+    liveStatus: 'Online',
+    madeFor: 'Made for',
+    builtWith: 'Built with',
+    previousScreen: 'Previous screens',
+    nextScreen: 'Next screens',
+    useMessage: 'Use this message',
+    seeIn: 'See it in',
+    caseStudy: 'Read case study',
+    liveSite: 'Visit live site',
+    code: 'View code',
+    allProjects: 'All projects',
+    clients: 'Clients',
+    step: 'Step',
+    output: 'Output',
+    now: 'Right now',
+    responsibilities: 'Responsibilities',
+    contributions: 'Key contributions',
+    bring: 'What I bring',
+    want: 'What I hope to find',
+    resumeSuffix: 'resume',
+    lastUpdated: 'PDF · Last updated',
+    downloadPdf: 'Download PDF',
+    viewResume: 'View resume',
+    githubProfile: 'View GitHub profile',
+    repositories: 'public projects',
+    technologies: 'technologies',
+    filterAll: 'All',
+    problemSolved: 'The problem',
+    tradeoff: 'The trade-off',
+    idealFor: 'Right for you if',
+    included: 'What is included',
+    serviceNeeded: 'Service',
+    discussService: 'Discuss this service',
+    inquirySuffix: 'inquiry',
+    askEngagement: 'Ask about this',
+    sample: 'Sample',
+    sampleTestimonials: 'These are placeholders showing the layout. They are sample data, not real client feedback.',
+    projectReference: 'Project reference',
+    copyEmail: 'Copy address',
+    copied: 'Copied',
+    localTime: 'Local time',
+    timeZone: 'Asia/Kolkata',
+    timeZoneLabel: 'IST, UTC +5:30',
+  },
+
+  planner: {
+    type: 'What are you building?',
+    needs: 'What should it include?',
+    stage: 'Where are you now?',
+    brief: 'Your brief',
+    empty: 'Your choices appear here.',
+    send: 'Continue to the message',
+    subject: 'Project brief',
+    greeting: 'Hello Rushik, I would like to talk about a project.',
+  },
+
+  form: {
+    name: 'Name',
+    email: 'Email',
+    subject: 'Subject',
+    message: 'Message',
+    sending: 'Sending…',
+    sentTitle: 'Thank you. Your message was sent.',
+    sentText: 'I will reply to the email address you gave.',
+    failedTitle: 'Your message could not be sent.',
+    failedText: 'Send the same message from your email app instead.',
+    openMail: 'Open in email app',
+    sendAnother: 'Send another',
+    edit: 'Edit message',
+    errorName: 'Please enter your name.',
+    errorEmail: 'Please enter a valid email address.',
+    errorSubject: 'Please add a short subject.',
+    errorMessage: 'Please write at least 20 characters.',
+  },
+
+  servicesMenu: {
+    toggle: 'Show services',
+    all: 'All services',
+    allText: 'Compare them side by side',
+    help: 'Not sure which one you need?',
+    helpText: 'Describe the problem in a few lines. I will tell you what would solve it, even if it is something smaller.',
+    helpAction: 'Ask me',
+    more: 'Open this service',
+  },
+
+  servicePage: {
+    signs: 'Does this sound familiar?',
+    features: 'What you get',
+    steps: 'How it goes',
+    stepsText: 'Four steps, and you see something real at each one.',
+    project: 'Where I have done this',
+    proof: 'My experience with this',
+    prepare: 'What helps me start',
+    prepareText: 'Do not worry if something is missing. We can sort it out together.',
+    faq: 'Questions about this service',
+    tools: 'Built with',
+    related: 'Often considered together',
+    details: 'See full details',
+  },
+
+  caseStudy: {
+    overview: 'Overview',
+    problem: 'The problem',
+    solution: 'What I built',
+    architecture: 'Architecture',
+    features: 'Main features',
+    stack: 'Technology stack',
+    screenshots: 'Screenshots',
+    process: 'How it was built',
+    challenges: 'Key decisions',
+    results: 'Results',
+    role: 'My role',
+    status: 'Status',
+    verification: 'How it was checked',
+    limits: 'What I would improve next',
+    noLinks: 'Live and code links are not published yet.',
+    next: 'Next project',
+  },
+
+  footer: {
+    note: { job: 'Full-stack developer in Surat, building products a business can run on.', freelance: 'Stores, booking systems and business software, built by the person you talk to.' },
+    ctaTitle: { job: 'Let’s talk about your team.', freelance: 'Have a project in mind?' },
+    ctaText: {
+      job: 'Send me the role and I’ll get back to you.',
+      freelance: 'Tell me what you want to build and we’ll plan the next step.',
+    },
+    pages: 'Pages',
+    work: 'Work',
+    connect: 'Connect',
+    email: 'Email',
+    resume: 'Download resume',
+    rights: 'All rights reserved.',
+    top: 'Back to top',
+  },
+
+  // Read aloud by screen readers and shown as tooltips.
+  accessibility: {
+    openMenu: 'Open menu',
+    closeMenu: 'Close menu',
+    darkMode: 'Switch to dark mode',
+    lightMode: 'Switch to light mode',
+    mainNav: 'Main',
+    mobileNav: 'Mobile',
+    modeSwitch: 'Choose what you are looking for',
+    newTab: 'opens in a new tab',
+    filterProjects: 'Filter projects',
+    breadcrumb: 'Breadcrumb',
+    servicesNav: 'Services',
+    technologies: 'Technologies',
+    portrait: 'Portrait of',
+    screenshot: 'Screenshot of',
+    sketch: 'Illustrative interface sketch for',
+  },
+
+  // Shown in place of a page that could not load.
+  problem: {
+    title: 'This page did not load.',
+    text: 'Please check your connection and try again.',
+    action: 'Try again',
+  },
+
+  notFound: {
+    code: '404',
+    title: 'This page isn’t here.',
+    text: 'The address may be wrong, or the page has moved.',
+    action: 'Back to home',
+  },
+}

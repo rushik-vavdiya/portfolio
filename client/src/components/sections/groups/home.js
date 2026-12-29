@@ -1,0 +1,6 @@
+export { default as showcase } from '../Showcase.jsx'
+export { default as process } from '../Process.jsx'
+export { default as ribbon } from '../Ribbon.jsx'
+export { default as changes } from '../Changes.jsx'
+export { default as explore } from '../Explore.jsx'
+export { default as proof } from '../Proof.jsx'

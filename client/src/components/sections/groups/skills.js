@@ -1,0 +1,6 @@
+export { default as skills } from '../Skills.jsx'
+export { default as matrix } from '../Matrix.jsx'
+export { default as github } from '../GitHubActivity.jsx'
+export { default as flow } from '../Flow.jsx'
+export { default as integrations } from '../Integrations.jsx'
+export { default as quality } from '../Quality.jsx'

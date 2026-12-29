@@ -1,0 +1,107 @@
+<!doctype html>
+<!-- Source of public/resume.pdf. Edit this, then print it to PDF (A4, no headers or footers, one page). -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rushik Vavdiya — Resume</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { width: 210mm; height: 297mm; font: 9.6pt/1.45 "Segoe UI", Arial, sans-serif; color: #24293a; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  a { color: inherit; text-decoration: none; }
+  header { background: #0e1a33; color: #fff; padding: 11mm 14mm 9mm; }
+  h1 { font: 500 29pt/1.1 Georgia, "Times New Roman", serif; letter-spacing: -0.01em; }
+  .role { color: #8fb2ff; font-size: 11pt; font-weight: 600; margin-top: 1.5mm; }
+  .contact { display: flex; flex-wrap: wrap; gap: 1mm 6mm; margin-top: 4mm; font-size: 9pt; color: #d3daea; list-style: none; }
+  .contact b { color: #fff; font-weight: 600; }
+  main { padding: 6mm 14mm 0; }
+  section { margin-bottom: 4.6mm; }
+  h2 { display: flex; align-items: center; gap: 3mm; color: #2451d1; font-size: 9pt; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 2.4mm; }
+  h2::after { content: ""; flex: 1; height: 1px; background: #d9dfee; }
+  .head { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
+  h3 { font-size: 10.8pt; color: #0e1a33; }
+  h3 span { font-weight: 400; color: #5b6278; font-size: 9.4pt; }
+  .meta { font-size: 8.8pt; color: #5b6278; white-space: nowrap; }
+  .meta a { color: #2451d1; font-weight: 600; }
+  ul.points { padding-left: 4mm; margin-top: 1mm; }
+  ul.points li { margin-bottom: 0.4mm; }
+  ul.points li::marker { color: #2451d1; }
+  .stack { font-size: 8.6pt; color: #5b6278; margin-top: 0.8mm; }
+  article + article { margin-top: 3.2mm; }
+  dl { display: grid; grid-template-columns: 34mm 1fr; gap: 1.2mm 3mm; }
+  dt { font-weight: 600; color: #0e1a33; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Rushik Vavdiya</h1>
+  <p class="role">Full-Stack (MERN) Developer</p>
+  <ul class="contact">
+    <li><a href="mailto:rushik.dev0@gmail.com">rushik.dev0@gmail.com</a></li>
+    <li>Surat, Gujarat, India</li>
+    <li><b>Portfolio:</b> <a href="https://rushik-vavdiya.vercel.app">rushik-vavdiya.vercel.app</a></li>
+    <li><b>GitHub:</b> <a href="https://github.com/rushik-vavdiya">github.com/rushik-vavdiya</a></li>
+  </ul>
+</header>
+<main>
+  <section>
+    <h2>Profile</h2>
+    <p>Full-stack developer who designs, builds, tests and deploys complete web products with React, Node.js and MongoDB, with a focus on correct data: money, stock and bookings. Built a live bookkeeping app, a live car rental platform and a four-app marketplace. Currently a Web Developer at KG Krunch Solution.</p>
+  </section>
+
+  <section>
+    <h2>Experience</h2>
+    <article>
+      <div class="head"><h3>Web Developer <span>· KG Krunch Solution</span></h3><p class="meta">June 2026 – Present</p></div>
+      <ul class="points">
+        <li>Build responsive business websites that are clear and easy to update.</li>
+        <li>Build e-commerce websites, from product pages to cart and checkout.</li>
+        <li>Customize Shopify themes with Liquid and JavaScript, including new sections and features.</li>
+        <li>Improve page speed and the experience on phones.</li>
+      </ul>
+    </article>
+  </section>
+
+  <section>
+    <h2>Projects</h2>
+    <article>
+      <div class="head"><h3>HisabFlow <span>· Bookkeeping and finance</span></h3><p class="meta"><a href="https://hisabflow-client.vercel.app">Live site</a> · <a href="https://github.com/rushik-vavdiya/HisabFlow">Code</a></p></div>
+      <ul class="points">
+        <li>Built accounts, bills, loans with EMI schedules, budgets, invoices, reports and team workspaces with roles.</li>
+        <li>Kept money exact with whole-paise amounts and ledger entries that are reversed, never edited.</li>
+        <li>Saved each payment once, using database transactions and idempotency keys; covered by 30 automated tests.</li>
+      </ul>
+      <p class="stack">React, Redux Toolkit, Tailwind CSS, Node.js, Express.js, MongoDB, Zod, Recharts</p>
+    </article>
+    <article>
+      <div class="head"><h3>GoCruze <span>· Car rental and travel booking</span></h3><p class="meta"><a href="https://gocruze.vercel.app">Live site</a> · <a href="https://github.com/rushik-vavdiya/GoCruze">Code</a></p></div>
+      <ul class="points">
+        <li>Built and deployed customer, driver and admin areas with live updates and push notifications.</li>
+        <li>Prevented double bookings when requests arrive together, using a per-car revision inside a transaction.</li>
+        <li>Stored sessions as hashes with token rotation, and added a support chatbot using the Gemini API.</li>
+      </ul>
+      <p class="stack">React, Node.js, Express.js, MongoDB, Socket.IO, Gemini API, Vercel, Render</p>
+    </article>
+    <article>
+      <div class="head"><h3>ORLA <span>· Multi-vendor marketplace</span></h3><p class="meta"><a href="https://github.com/rushik-vavdiya/ORLA">Code</a></p></div>
+      <ul class="points">
+        <li>Built customer, seller, admin and delivery apps on one shared codebase and login.</li>
+        <li>Prevented overselling by reducing stock in the same transaction as the order, and verified Razorpay payments on the server.</li>
+        <li>Built a companion CRM as a separate service with an API, signed webhooks and an SDK, covered by 136 tests.</li>
+      </ul>
+      <p class="stack">React, Redux Toolkit, Tailwind CSS, Node.js, Express.js, MongoDB, Socket.IO, Razorpay</p>
+    </article>
+  </section>
+
+  <section>
+    <h2>Skills</h2>
+    <dl>
+      <dt>Frontend</dt><dd>React, Next.js, Redux Toolkit, JavaScript, HTML, CSS, Tailwind CSS</dd>
+      <dt>Backend and data</dt><dd>Node.js, Express.js, REST APIs, Socket.IO, MongoDB, Mongoose, JWT, Zod</dd>
+      <dt>Commerce</dt><dd>E-commerce websites, Shopify theme customization, Liquid, payment integration</dd>
+      <dt>Tools</dt><dd>Git, GitHub, Vitest, Vercel, Render, API and AI integrations</dd>
+    </dl>
+  </section>
+</main>
+</body>
+</html>

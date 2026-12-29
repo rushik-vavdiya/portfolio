@@ -1,0 +1,23 @@
+# Dependencies and build output
+node_modules/
+dist/
+dist-ssr/
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Logs, editor and system files
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.claude/
+.vercel/
+
+# Old copy of the resume
+client/resume/resume-previous.pdf
