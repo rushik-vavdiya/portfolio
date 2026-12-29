@@ -2,8 +2,6 @@ import { useEffect, useRef, useState } from 'react'
 import { RotateCcw } from 'lucide-react'
 import { usePortfolio } from '../../hooks/usePortfolio.js'
 import { watchVisibility } from '../../hooks/useInView.js'
-import { createParticles, SETTLED } from '../../utils/particles.js'
-import { readTones } from '../../utils/sketch.js'
 import Image from '../common/Image.jsx'
 
 const RATIO = 5 / 7
@@ -16,6 +14,20 @@ function loadForReading(src) {
     img.onerror = reject
     img.src = src
   })
+}
+
+function canRead(img) {
+  try {
+    const canvas = document.createElement('canvas')
+    canvas.width = 1
+    canvas.height = 1
+    const ctx = canvas.getContext('2d')
+    ctx.drawImage(img, 0, 0)
+    ctx.getImageData(0, 0, 1, 1)
+    return true
+  } catch {
+    return false
+  }
 }
 
 // The photo is only read, never shown. Fine silver particles float over the hero, flow together and form the
@@ -38,7 +50,8 @@ export default function Portrait({ photo, alt }) {
 
     async function begin() {
       if (!img.complete) await new Promise((r) => { img.onload = r; img.onerror = r })
-      const source = await loadForReading(img.currentSrc || img.src)
+      const [{ createParticles, SETTLED }, { readTones }] = await Promise.all([import('../../utils/particles.js'), import('../../utils/sketch.js')])
+      const source = canRead(img) ? img : await loadForReading(img.currentSrc || img.src)
       if (!live) return
       const size = picture.current.getBoundingClientRect()
       const particles = createParticles(view, readTones(source, RATIO), size.width, size.height)
@@ -56,8 +69,8 @@ export default function Portrait({ photo, alt }) {
       const fit = () => {
         const outer = view.getBoundingClientRect()
         const inner = picture.current.getBoundingClientRect()
-        particles.resize(outer.width, outer.height, { x: inner.left - outer.left, y: inner.top - outer.top, width: inner.width, height: inner.height })
-        particles.draw(clock, mouse)
+        if (particles.resize(outer.width, outer.height, { x: inner.left - outer.left, y: inner.top - outer.top, width: inner.width, height: inner.height }) !== false) particles.draw(clock, mouse)
+        else if (!request) particles.draw(clock, mouse)
       }
       fit()
       const watcher = new ResizeObserver(fit)
@@ -104,23 +117,31 @@ export default function Portrait({ photo, alt }) {
       }
 
       const hero = root.closest('section') ?? root
+      let outerBox = view.getBoundingClientRect()
+      let innerBox = picture.current.getBoundingClientRect()
+      const measure = () => {
+        outerBox = view.getBoundingClientRect()
+        innerBox = picture.current.getBoundingClientRect()
+      }
       const move = (e) => {
         if (e.pointerType !== 'mouse') return
-        const outer = view.getBoundingClientRect()
-        const inner = picture.current.getBoundingClientRect()
-        aim.x = e.clientX - outer.left
-        aim.y = e.clientY - outer.top
+        aim.x = e.clientX - outerBox.left
+        aim.y = e.clientY - outerBox.top
         if (aim.power === 0) [mouse.x, mouse.y] = [aim.x, aim.y]
         aim.power = 1
-        aim.tiltX = Math.max(-1, Math.min(1, (e.clientX - inner.left - inner.width / 2) / inner.width))
-        aim.tiltY = Math.max(-1, Math.min(1, (e.clientY - inner.top - inner.height / 2) / inner.height))
+        aim.tiltX = Math.max(-1, Math.min(1, (e.clientX - innerBox.left - innerBox.width / 2) / innerBox.width))
+        aim.tiltY = Math.max(-1, Math.min(1, (e.clientY - innerBox.top - innerBox.height / 2) / innerBox.height))
       }
       const leave = () => { aim.power = aim.tiltX = aim.tiltY = 0 }
       hero.addEventListener('pointermove', move)
       hero.addEventListener('pointerleave', leave)
+      window.addEventListener('scroll', measure, { passive: true })
+      window.addEventListener('resize', measure)
       cleanup.push(() => {
         hero.removeEventListener('pointermove', move)
         hero.removeEventListener('pointerleave', leave)
+        window.removeEventListener('scroll', measure)
+        window.removeEventListener('resize', measure)
         cancelAnimationFrame(request)
       })
       cleanup.push(watchVisibility(root, (now) => {
@@ -134,10 +155,10 @@ export default function Portrait({ photo, alt }) {
     }
 
     // Without WebGL, or permission to read the picture, it is shown in grey instead.
-    const timer = setTimeout(() => begin().catch(() => live && setStage('plain')), 200)
+    const timer = requestAnimationFrame(() => begin().catch(() => live && setStage('plain')))
     return () => {
       live = false
-      clearTimeout(timer)
+      cancelAnimationFrame(timer)
       cleanup.forEach((fn) => fn())
     }
   }, [photo])

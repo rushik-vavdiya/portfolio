@@ -6,9 +6,6 @@ import { logoIcon } from '../utils/logos.js'
 import { themeVars } from '../utils/theme.js'
 import { PortfolioContext } from './portfolio-context.js'
 
-const idle = (fn) => (window.requestIdleCallback ? window.requestIdleCallback(fn, { timeout: 2000 }) : setTimeout(fn, 200))
-const cancelIdle = (id) => (window.cancelIdleCallback ? window.cancelIdleCallback(id) : clearTimeout(id))
-
 // `initial` is shown at once. The latest content is then fetched in the background.
 export function PortfolioProvider({ children, initial = {}, initialMode, preview = false }) {
   const [saved, setSaved] = useState(initial)
@@ -20,15 +17,14 @@ export function PortfolioProvider({ children, initial = {}, initialMode, preview
     const revalidate = () => {
       checked = Date.now()
       fetchContent()
-        .then((next) => live && setSaved((current) => (JSON.stringify(current) === JSON.stringify(next) ? current : next)))
+        .then((next) => live && setSaved((current) => (current === next || JSON.stringify(current) === JSON.stringify(next) ? current : next)))
         .catch(() => {})
     }
-    const task = idle(revalidate)
+    revalidate()
     const onVisible = () => document.visibilityState === 'visible' && Date.now() - checked > 60000 && revalidate()
     document.addEventListener('visibilitychange', onVisible)
     return () => {
       live = false
-      cancelIdle(task)
       document.removeEventListener('visibilitychange', onVisible)
     }
   }, [preview])

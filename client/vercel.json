@@ -1,8 +1,12 @@
 {
-  "rewrites": [{ "source": "/admin", "destination": "/app.html" }],
+  "rewrites": [
+    { "source": "/admin", "destination": "/app.html" },
+    { "source": "/api/:path*", "destination": "https://portfolio-cgop.onrender.com/api/:path*" }
+  ],
   "headers": [
     { "source": "/(img|hero|projects|og)/(.*)\\.(avif|webp|jpg|png)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=2592000, stale-while-revalidate=86400" }] },
     { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
+    { "source": "/api/content", "headers": [{ "key": "Cache-Control", "value": "public, max-age=30, stale-while-revalidate=120" }] },
     { "source": "/admin", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] },
     { "source": "/app.html", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] }
   ]

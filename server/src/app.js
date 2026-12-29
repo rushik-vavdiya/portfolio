@@ -14,13 +14,20 @@ export const app = express()
 if (env.production) app.set('trust proxy', 1)
 app.disable('x-powered-by')
 // The content security policy for pages is set in site.js, once the built page is known.
-app.use(helmet({ contentSecurityPolicy: false, frameguard: { action: 'sameorigin' }, referrerPolicy: { policy: 'strict-origin-when-cross-origin' } }))
+app.use(helmet({ contentSecurityPolicy: false, frameguard: { action: 'sameorigin' }, referrerPolicy: { policy: 'strict-origin-when-cross-origin' }, crossOriginResourcePolicy: { policy: 'cross-origin' } }))
 app.use((req, res, next) => {
   res.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=()')
   next()
 })
 app.use(compression)
-app.use('/api', cors({ origin: env.frontendUrls, credentials: true, exposedHeaders: ['ETag'] }))
+app.use('/api', cors({
+  origin(origin, done) {
+    done(null, !origin || env.frontendUrls.includes(origin) || /^https:\/\/rushik-vavdiya[\w-]*\.vercel\.app$/.test(origin))
+  },
+  credentials: true,
+  allowedHeaders: ['Content-Type', 'Authorization', 'If-None-Match'],
+  exposedHeaders: ['ETag'],
+}))
 app.use(express.json({ limit: '1mb' }))
 app.use(cookieParser())
 

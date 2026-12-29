@@ -13,7 +13,7 @@ export default function Image({ src, alt, sizes = '100vw', priority = false, wid
       height={info.height ?? height}
       loading={priority ? 'eager' : 'lazy'}
       fetchPriority={priority ? 'high' : undefined}
-      decoding={priority ? 'sync' : 'async'}
+      decoding="async"
       {...props}
     />
   )

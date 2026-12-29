@@ -5,7 +5,7 @@ import App from './App.jsx'
 import { PortfolioProvider } from './context/PortfolioContext.jsx'
 import { readVisitorMode, validMode } from './hooks/useVisitorMode.js'
 import { preloadRoute } from './routes/AppRoutes.jsx'
-import { cachedContent, embeddedContent, resolve } from './services/portfolioService.js'
+import { cachedContent, embeddedContent, fetchContent, resolve } from './services/portfolioService.js'
 import { readPreview } from './utils/preview.js'
 import './index.css'
 
@@ -22,6 +22,7 @@ const shownMode = (config.allowVisitorModeSwitch && mode) || config.activeMode
 const stale = !embedded && cached && Object.keys(cached).length > 0
 const hydrate = !preview && Boolean(rendered) && !stale && rendered === shownMode
 const initial = preview ?? embedded ?? cached ?? {}
+if (!preview) fetchContent().catch(() => {})
 
 const app = (
   <StrictMode>

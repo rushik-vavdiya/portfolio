@@ -319,7 +319,7 @@ html[data-theme="dark"] {
   .portrait-light { inset: 4% -8% auto; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, rgb(143 178 255 / 0.17), rgb(143 178 255 / 0.05) 60%, transparent); opacity: 0; }
   .portrait:is([data-stage="draw"], [data-stage="done"]) .portrait-light { opacity: 1; }
   /* Wider than the picture, so particles can come from all over the hero. */
-  .portrait-field { inset: -6% -40% 0 -130%; width: 270%; height: 106%; }
+  .portrait-field { inset: -6% -40% 0 -130%; width: 270%; height: 106%; transform: translateZ(0); }
   .portrait-photo { opacity: 0; filter: grayscale(1); mask: linear-gradient(90deg, #000 82%, transparent), linear-gradient(#000 70%, transparent); mask-composite: intersect; }
   .portrait[data-stage="plain"] .portrait-photo { opacity: 1; }
   .portrait[data-stage="plain"] .portrait-field { display: none; }

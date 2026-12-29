@@ -72,7 +72,7 @@ function place({ tone, w, h }, width, height) {
 }
 
 export function createParticles(canvas, picture, width, height) {
-  const gl = canvas.getContext('webgl', { alpha: true, antialias: false, depth: false, premultipliedAlpha: true })
+  const gl = canvas.getContext('webgl', { alpha: true, antialias: false, depth: false, stencil: false, premultipliedAlpha: true, powerPreference: 'high-performance' })
   if (!gl) throw new Error('No WebGL')
   const program = gl.createProgram()
   for (const [type, source] of [[gl.VERTEX_SHADER, VERTEX], [gl.FRAGMENT_SHADER, FRAGMENT]]) {
@@ -98,11 +98,15 @@ export function createParticles(canvas, picture, width, height) {
   gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
   const at = Object.fromEntries(['view', 'frame', 'time', 'density', 'mouse', 'tilt'].map((name) => [name, gl.getUniformLocation(program, name)]))
   const count = points.length / 7
+  let sized = ''
 
   return {
     count,
     // `box` is the picture's place inside the canvas.
     resize(viewWidth, viewHeight, box) {
+      const key = `${viewWidth}x${viewHeight}x${box.x}x${box.y}x${box.width}x${box.height}`
+      if (key === sized) return false
+      sized = key
       // Always drawn at double size, so the particles stay fine on ordinary screens too.
       const density = 2
       canvas.width = Math.round(viewWidth * density)
@@ -111,6 +115,7 @@ export function createParticles(canvas, picture, width, height) {
       gl.uniform2f(at.view, viewWidth, viewHeight)
       gl.uniform4f(at.frame, box.x, box.y, box.width, box.height)
       gl.uniform1f(at.density, density)
+      return true
     },
     draw(time, mouse) {
       gl.uniform1f(at.time, time)

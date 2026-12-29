@@ -23,7 +23,7 @@ import { services } from '../data/services.js'
 import { skillGroups } from '../data/skills.js'
 import { strengths } from '../data/strengths.js'
 import { testimonials } from '../data/testimonials.js'
-import { API_BASE, api } from './api.js'
+import { API_BASE, apiAllow304 } from './api.js'
 import { conform, sampleOf } from './shape.js'
 
 export const defaults = {
@@ -95,6 +95,8 @@ export function resolve(key, saved) {
       }
       // The photo is back in the hero, drawn on the page.
       if (['', '/profile.jpg'].includes(value.personalInformation.photo)) value.personalInformation.photo = portfolioConfig.personalInformation.photo
+      // Older saved layouts keep the visitor switch the current site already shows.
+      value.allowVisitorModeSwitch = portfolioConfig.allowVisitorModeSwitch
       // The founder view now opens on a website shown on real devices.
       if (value.heroVisual.freelance === 'launch') value.heroVisual.freelance = 'studio'
     }
@@ -137,12 +139,22 @@ export function buildPortfolio(saved = {}) {
 }
 
 const CACHE = 'portfolio-content-v1'
+const ETAG = 'portfolio-content-etag'
 
-function cacheContent(saved) {
+function cacheContent(saved, etag) {
   try {
     localStorage.setItem(CACHE, JSON.stringify(saved))
+    if (etag) localStorage.setItem(ETAG, etag)
   } catch {
     // Storage can be blocked. The content is still used for this visit.
+  }
+}
+
+function cachedEtag() {
+  try {
+    return localStorage.getItem(ETAG)
+  } catch {
+    return null
   }
 }
 
@@ -164,8 +176,36 @@ export function cachedContent() {
   }
 }
 
-export async function fetchContent() {
-  const saved = await api('/content', { signal: AbortSignal.timeout(8000) })
-  cacheContent(saved)
-  return saved
+let pending
+
+async function loadContent() {
+  const early = typeof window !== 'undefined' ? window.__contentReq : null
+  if (early) {
+    window.__contentReq = null
+    try {
+      const saved = await early
+      if (saved && typeof saved === 'object') {
+        cacheContent(saved)
+        return saved
+      }
+    } catch {
+      // The early request can miss if this host does not proxy /api. The normal request follows.
+    }
+  }
+
+  const cached = cachedContent()
+  const etag = cachedEtag()
+  const result = await apiAllow304('/content', {
+    signal: AbortSignal.timeout(20000),
+    headers: etag ? { 'If-None-Match': etag } : undefined,
+  })
+  if (result.notModified) return cached ?? {}
+  cacheContent(result.data, result.etag)
+  return result.data
+}
+
+export function fetchContent() {
+  return (pending ??= loadContent().finally(() => {
+    pending = null
+  }))
 }

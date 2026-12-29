@@ -42,10 +42,11 @@ export default function AppRoutes() {
   // Once the first page has settled, fetch the other pages, so the menu never waits for the network.
   useEffect(() => {
     if (window.location.pathname.startsWith('/admin') || navigator.connection?.saveData) return
-    const timer = setTimeout(() => {
-      [...pages.map((p) => p.path), '/projects/x', '/services/x'].forEach((path) => preloadRoute(path).catch(() => {}))
-    }, 1500)
-    return () => clearTimeout(timer)
+    const warm = () => [...pages.map((p) => p.path), '/projects/x', '/services/x'].forEach((path) => preloadRoute(path).catch(() => {}))
+    const start = () => (window.requestIdleCallback ? window.requestIdleCallback(warm, { timeout: 2500 }) : setTimeout(warm, 800))
+    if (document.readyState === 'complete') start()
+    else window.addEventListener('load', start, { once: true })
+    return () => window.removeEventListener('load', start)
   }, [])
 
   return (

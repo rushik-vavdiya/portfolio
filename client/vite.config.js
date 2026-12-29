@@ -1,5 +1,5 @@
 import { existsSync, readFileSync } from 'node:fs'
-import { defineConfig } from 'vite'
+import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 
@@ -19,6 +19,27 @@ const preloadFonts = {
       return fonts.map((file) => ({ tag: 'link', attrs: { rel: 'preload', href: `/${file}`, as: 'font', type: 'font/woff2', crossorigin: '' }, injectTo: 'head' }))
     },
   },
+}
+
+// Opens the content request and the hero photo while HTML is still arriving.
+function earlyLoad(api) {
+  return {
+    name: 'early-load',
+    transformIndexHtml: {
+      order: 'pre',
+      handler() {
+        const tags = [
+          { tag: 'link', attrs: { rel: 'preload', as: 'image', type: 'image/avif', href: '/img/profile-cutout-480.avif', imagesrcset: '/img/profile-cutout-160.avif 160w, /img/profile-cutout-480.avif 480w, /img/profile-cutout-768.avif 768w', imagesizes: '(min-width: 1024px) 33rem, (min-width: 640px) 28rem, 100vw', fetchpriority: 'high' }, injectTo: 'head' },
+          { tag: 'script', children: "try{window.__contentReq=fetch('/api/content',{credentials:'same-origin'}).then(function(r){return r.ok&&(r.headers.get('content-type')||'').includes('json')?r.json():Promise.reject()})}catch(e){}", injectTo: 'head' },
+        ]
+        if (api) tags.unshift(
+          { tag: 'link', attrs: { rel: 'dns-prefetch', href: api }, injectTo: 'head' },
+          { tag: 'link', attrs: { rel: 'preconnect', href: api, crossorigin: '' }, injectTo: 'head' },
+        )
+        return tags
+      },
+    },
+  }
 }
 
 // In development, serves the sitemap, robots.txt and each page's head tags from the published content.
@@ -56,12 +77,24 @@ const devSeo = {
   },
 }
 
-export default defineConfig(({ isSsrBuild }) => ({
-  plugins: [react(), tailwindcss(), preloadFonts, devSeo],
-  server: { proxy },
-  preview: { proxy },
-  build: isSsrBuild
-    ? { outDir: 'dist-ssr', copyPublicDir: false, rollupOptions: { input: 'src/entry-server.jsx', output: { entryFileNames: 'entry-server.js' } } }
-    : { manifest: true },
-  ssr: isSsrBuild ? { noExternal: true } : {},
-}))
+export default defineConfig(({ isSsrBuild, mode }) => {
+  const api = (loadEnv(mode, process.cwd(), '').VITE_API_URL ?? '').replace(/\/$/, '')
+  return {
+    plugins: [react(), tailwindcss(), preloadFonts, earlyLoad(api), devSeo],
+    server: { proxy },
+    preview: { proxy },
+    build: isSsrBuild
+      ? { outDir: 'dist-ssr', copyPublicDir: false, rollupOptions: { input: 'src/entry-server.jsx', output: { entryFileNames: 'entry-server.js' } } }
+      : {
+          manifest: true,
+          rollupOptions: {
+            output: {
+              manualChunks(id) {
+                if (id.includes('node_modules/react-dom') || id.includes('node_modules/react-router') || id.includes('node_modules/react/')) return 'react'
+              },
+            },
+          },
+        },
+    ssr: isSsrBuild ? { noExternal: true } : {},
+  }
+})

@@ -77,7 +77,7 @@ function changed() {
 
 content.get('/content', async (req, res) => {
   const { body, etag, packed } = await published()
-  res.set({ 'Cache-Control': 'public, max-age=0, must-revalidate', ETag: etag })
+  res.set({ 'Cache-Control': 'public, max-age=30, stale-while-revalidate=120', ETag: etag })
   if (req.headers['if-none-match'] === etag) return res.status(304).end()
   res.type('json')
   const encoding = encodingFor(req)
