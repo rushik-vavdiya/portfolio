@@ -21,9 +21,7 @@ app.use((req, res, next) => {
 })
 app.use(compression)
 app.use('/api', cors({
-  origin(origin, done) {
-    done(null, !origin || env.frontendUrls.includes(origin) || /^https:\/\/rushik-vavdiya[\w-]*\.vercel\.app$/.test(origin))
-  },
+  origin: env.frontendUrls,
   credentials: true,
   allowedHeaders: ['Content-Type', 'Authorization', 'If-None-Match'],
   exposedHeaders: ['ETag'],
