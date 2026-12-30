@@ -47,11 +47,14 @@ void main() {
   vec3 silver = mix(vec3(0.42, 0.48, 0.6), vec3(0.97, 0.98, 1.0), smoothstep(0.0, 0.85, tone));
   vec3 shade = mix(vec3(0.8, 0.84, 0.92), silver, e);
 
-  // On a light page the dots are dark ink, strongest where the photo is dark, so it does not look like a negative.
-  vec3 ink = mix(vec3(0.05, 0.08, 0.15), vec3(0.32, 0.38, 0.52), smoothstep(0.0, 0.85, tone));
-  float inked = mix(dust, mix(1.0, 0.16, tone) * hold, e);
+  // On a light page the dots work like ink on paper: the darker the photo, the more ink. They are blue-grey and fine,
+  // which keeps the picture soft while the hair and features still read clearly.
+  float dark = 1.0 - smoothstep(0.08, 0.92, tone);
+  vec3 ink = mix(vec3(0.36, 0.45, 0.62), vec3(0.13, 0.19, 0.33), dark);
+  float inked = mix(dust, mix(0.18, 0.92, dark) * hold, e);
   shade = mix(shade, ink, onLight);
   alpha = mix(alpha, inked, onLight);
+  gl_PointSize = mix(gl_PointSize, density * (mix(1.3, 1.7, dark) + (1.0 - e) * seed.w * 0.5), onLight);
   color = vec4(shade * alpha, alpha);
 }`
 
