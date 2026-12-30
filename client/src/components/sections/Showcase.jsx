@@ -5,7 +5,6 @@ import { cn } from '../../utils/cn.js'
 import Button from '../common/Button.jsx'
 import Image from '../common/Image.jsx'
 import ProjectVisual from '../common/ProjectVisual.jsx'
-import Reveal from '../common/Reveal.jsx'
 import Section from '../common/Section.jsx'
 import Tags from '../common/Tags.jsx'
 import Subheading from '../common/Subheading.jsx'
@@ -23,8 +22,8 @@ function Stage({ project, sizes, className }) {
   const second = project.image && project.screenshots.find((shot) => shot.src)
   return (
     <Link to={`/projects/${project.slug}`} tabIndex={-1} aria-hidden="true" data-tint={project.visual} className={cn('stage relative block overflow-hidden', className)}>
-      {second && <Screen className="stage-back right-[5%] top-[8%] w-[62%]"><Image src={second.src} alt="" sizes={sizes} width={1440} height={900} className="aspect-[16/10] w-full object-cover object-top" /></Screen>}
-      <Screen className={cn('stage-front', second ? 'left-[5%] top-[34%] w-[74%]' : 'left-[8%] top-[12%] w-[84%]')}><ProjectVisual project={project} sizes={sizes} /></Screen>
+      {second && <Screen className="stage-back right-[5%] top-[8%] w-[62%]"><Image src={second.src} alt="" sizes={sizes} loading="eager" width={1440} height={900} className="aspect-[16/10] w-full object-cover object-top" /></Screen>}
+      <Screen className={cn('stage-front', second ? 'left-[5%] top-[34%] w-[74%]' : 'left-[8%] top-[12%] w-[84%]')}><ProjectVisual project={project} sizes={sizes} eager /></Screen>
     </Link>
   )
 }
@@ -60,7 +59,7 @@ export default function Showcase() {
         {items.map((p, i) => {
           const feature = i === 0 || (items.length % 2 === 0 && i === 1)
           return (
-            <Reveal as="article" key={p.slug} delay={!feature && i === items.length - 1 ? 100 : 0} className={cn('card group flex min-w-0 flex-col overflow-hidden shadow-soft', feature && 'md:col-span-2 lg:grid lg:grid-cols-12')}>
+            <article key={p.slug} className={cn('card group flex min-w-0 flex-col overflow-hidden shadow-soft', feature && 'md:col-span-2 lg:grid lg:grid-cols-12')}>
               <Stage project={p} sizes={feature ? '(min-width: 1700px) 790px, (min-width: 1024px) 48vw, 75vw' : '(min-width: 1700px) 590px, (min-width: 768px) 36vw, 75vw'} className={feature ? 'aspect-[16/11] lg:col-span-8 lg:aspect-auto lg:min-h-[33rem]' + (i === 1 ? ' lg:order-2' : '') : 'aspect-[16/11]'} />
               <div className={cn('flex flex-1 flex-col p-5 sm:p-7', feature && 'lg:col-span-4 lg:p-9')}>
                 <p className="eyebrow">{p.category}</p>
@@ -70,7 +69,7 @@ export default function Showcase() {
                 <div className="mt-6 max-sm:mt-4 max-sm:[&_.chip]:px-2.5 max-sm:[&_.chip]:py-0.5 max-sm:[&_.chip]:text-xs"><Tags items={p.stack.slice(0, feature ? 6 : 4)} /></div>
                 <Links project={p} labels={labels} />
               </div>
-            </Reveal>
+            </article>
           )
         })}
       </div>

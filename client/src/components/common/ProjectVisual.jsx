@@ -42,10 +42,10 @@ const layouts = {
   ),
 }
 
-export default function ProjectVisual({ project, className, sizes = '(min-width: 1024px) 50vw, 100vw', priority }) {
+export default function ProjectVisual({ project, className, sizes = '(min-width: 1024px) 50vw, 100vw', priority, eager }) {
   const t = usePortfolio().content.copy.accessibility
   if (project.image) {
-    return <Image src={project.image} alt={project.imageAlt || `${t.screenshot} ${project.name}`} sizes={sizes} priority={priority} width={1440} height={900} className={cn('aspect-[16/10] w-full object-cover object-top', className)} />
+    return <Image src={project.image} alt={project.imageAlt || `${t.screenshot} ${project.name}`} sizes={sizes} priority={priority} {...(eager && { loading: 'eager' })} width={1440} height={900} className={cn('aspect-[16/10] w-full object-cover object-top', className)} />
   }
   return (
     <div role="img" aria-label={`${t.sketch} ${project.name}`} className={cn('relative aspect-[16/10] overflow-hidden bg-sunken bg-grid', className)}>

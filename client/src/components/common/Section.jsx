@@ -15,11 +15,11 @@ function Opening({ id, label, heading, lead, action, extra }) {
   return (
     <Deep className="opening relative overflow-hidden">
       <div aria-hidden="true" className="bg-grid pointer-events-none absolute inset-0 opacity-40 [mask-image:radial-gradient(ellipse_at_top,#000,transparent_75%)]" />
-      <Container className="relative flex flex-col items-center py-16 text-center sm:py-20 lg:py-24">
+      <Container className="relative flex flex-col items-center py-16 text-center max-sm:items-start max-sm:py-10 max-sm:text-left sm:py-20 lg:py-24">
         {label && <p className="enter rounded-full border border-line bg-card px-4 py-1 text-sm font-semibold text-accent">{label}</p>}
         <h1 id={`${id}-title`} className="heading mt-5 max-w-4xl text-[clamp(2.25rem,1.6rem+2.8vw,4rem)] leading-[1.08] tracking-tight"><RiseText text={heading} /></h1>
-        {lead && <p className="enter mt-5 max-w-2xl text-lead" style={{ '--n': 3 }}>{lead}</p>}
-        {(action || extra) && <div className="enter mt-8 flex flex-col items-center gap-4" style={{ '--n': 4 }}>{action}{extra}</div>}
+        {lead && <p className="enter mt-5 max-w-2xl text-lead max-sm:mt-4 max-sm:text-base" style={{ '--n': 3 }}>{lead}</p>}
+        {(action || extra) && <div className="enter mt-8 flex flex-col items-center gap-4 max-sm:mt-6 max-sm:w-full max-sm:items-start" style={{ '--n': 4 }}>{action}{extra}</div>}
       </Container>
     </Deep>
   )

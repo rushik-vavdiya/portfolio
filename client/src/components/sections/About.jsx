@@ -1,3 +1,4 @@
+import { Check } from 'lucide-react'
 import { usePortfolio } from '../../hooks/usePortfolio.js'
 import Reveal from '../common/Reveal.jsx'
 import Section from '../common/Section.jsx'
@@ -8,8 +9,13 @@ export default function About() {
   const { about, now } = content
   const { heading, lead } = about[mode]
   const highlights = about.highlights.length > 0 && (
-    <ul className="flex flex-wrap justify-center gap-2">
-      {about.highlights.map((item) => <li key={item} className="chip">{item}</li>)}
+    // Chips in a row on wider screens, a boxed checklist on phones.
+    <ul className="flex flex-wrap justify-center gap-2 max-sm:w-full max-sm:flex-col max-sm:gap-0 max-sm:overflow-hidden max-sm:rounded-2xl max-sm:border max-sm:border-line max-sm:bg-card">
+      {about.highlights.map((item) => (
+        <li key={item} className="chip max-sm:gap-3 max-sm:rounded-none max-sm:border-x-0 max-sm:border-b-0 max-sm:border-line max-sm:first:border-t-0 max-sm:px-4 max-sm:py-3 max-sm:text-sm">
+          <Check className="size-4 shrink-0 text-accent sm:hidden" aria-hidden="true" />{item}
+        </li>
+      ))}
     </ul>
   )
 
