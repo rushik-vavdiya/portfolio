@@ -76,16 +76,16 @@ export const firstWeeks = {
 // Experience: claims a visitor can check for themselves.
 export const proof = {
   job: [
-    { claim: 'Correct when two users act at once', evidence: 'Bookings for the same car are serialised in a transaction, so dates can never be sold twice.', project: 'gocruze' },
-    { claim: 'Tested, not just demonstrated', evidence: '96 automated tests cover the path from order to profit report, permissions and data isolation.', project: 'embroidery-erp' },
-    { claim: 'Designed to be extended', evidence: 'Four apps share one codebase, and a separate CRM connects through an API and signed webhooks.', project: 'orla' },
-    { claim: 'Shipped and online', evidence: 'HisabFlow and GoCruze run on Vercel with their APIs on Render. You can open them now.', project: 'hisabflow' },
+    { claim: 'Correct when two users act at once', demo: 'race', evidence: 'Bookings for the same car are serialised in a transaction, so dates can never be sold twice.', project: 'gocruze' },
+    { claim: 'Tested, not just demonstrated', demo: 'tests', evidence: '96 automated tests cover the path from order to profit report, permissions and data isolation.', project: 'embroidery-erp' },
+    { claim: 'Designed to be extended', demo: 'apps', evidence: 'Four apps share one codebase, and a separate CRM connects through an API and signed webhooks.', project: 'orla' },
+    { claim: 'Shipped and online', demo: 'live', evidence: 'HisabFlow and GoCruze run on Vercel with their APIs on Render. You can open them now.', project: 'hisabflow' },
   ],
   freelance: [
-    { claim: 'You can try it yourself', evidence: 'GoCruze is online. Browse the cars and follow the booking from start to finish.', project: 'gocruze' },
+    { claim: 'You can try it yourself', demo: 'live', evidence: 'GoCruze is online. Browse the cars and follow the booking from start to finish.', project: 'gocruze' },
     { claim: 'Payments are checked twice', evidence: 'Razorpay confirms a payment, and the server verifies it before any order is created.', project: 'orla' },
     { claim: 'It fits how a trade works', evidence: 'Job cards, GST invoices, wages and stitch files, in English, Gujarati and Hindi.', project: 'embroidery-erp' },
-    { claim: 'Your figures stay right', evidence: '30 automated tests check balances, loan schedules, bills and invoices each time they are run.', project: 'hisabflow' },
+    { claim: 'Your figures stay right', demo: 'tests', evidence: '30 automated tests check balances, loan schedules, bills and invoices each time they are run.', project: 'hisabflow' },
   ],
 }
 

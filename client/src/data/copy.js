@@ -214,6 +214,7 @@ export const copy = {
     clients: 'Clients',
     step: 'Step',
     output: 'Output',
+    live: 'Live',
     now: 'Right now',
     responsibilities: 'Responsibilities',
     contributions: 'Key contributions',

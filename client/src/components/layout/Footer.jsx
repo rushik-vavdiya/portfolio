@@ -71,8 +71,8 @@ export default function Footer() {
           </Reveal>
         )}
 
-        <div className="grid grid-cols-2 gap-x-8 gap-y-12 pb-14 md:grid-cols-4 xl:grid-cols-[2fr_1fr_1.35fr_1.2fr_1fr]">
-          <div className="col-span-2 md:col-span-4 xl:col-span-1 xl:pr-16">
+        <div className="flex flex-col gap-12 pb-14 xl:flex-row xl:justify-between xl:gap-20">
+          <div className="xl:max-w-sm">
             <Link to="/" className="group inline-flex items-center gap-3">
               <LogoMark brand={brand} className="size-12" />
               <span className="font-display text-2xl text-ink"><Wordmark name={name} accent={mode === 'freelance'} /></span>
@@ -81,24 +81,27 @@ export default function Footer() {
             {!showCta && <EmailCard email={email} label={t.email} className="mt-6 max-w-md" />}
             {location && <p className="mt-5 flex items-center gap-2 text-sm"><MapPin className="size-4 shrink-0 text-accent" aria-hidden="true" />{location}</p>}
           </div>
-          <Column title={t.pages}>
-            {links.map((page) => <li key={page.id}><Link to={page.path} aria-current={current(page.path)} className={item}>{page.label}</Link></li>)}
-          </Column>
-          {services.length > 0 && (
-            <Column title={content.copy.accessibility.servicesNav}>
-              {services.map((s) => <li key={s.slug}><Link to={servicePath(s)} aria-current={current(servicePath(s))} className={item}>{s.name}</Link></li>)}
-              <li><Link to="/services" className={`${item} font-semibold text-accent`}>{content.copy.servicesMenu.all}</Link></li>
+          {/* The services column is not always there, so the columns share the width instead of sitting in fixed tracks. */}
+          <div className="grid grid-cols-2 gap-x-8 gap-y-12 md:flex md:justify-between xl:max-w-4xl xl:flex-1">
+            <Column title={t.pages}>
+              {links.map((page) => <li key={page.id}><Link to={page.path} aria-current={current(page.path)} className={item}>{page.label}</Link></li>)}
             </Column>
-          )}
-          <Column title={t.work}>
-            {content.projects.map((p) => <li key={p.slug}><Link to={`/projects/${p.slug}`} aria-current={current(`/projects/${p.slug}`)} className={item}>{p.name}</Link></li>)}
-          </Column>
-          <Column title={t.connect}>
-            {config.socialLinks.filter((l) => l.url).map((l) => (
-              <li key={l.id}><a href={l.url} target="_blank" rel="noreferrer" className={item}><BrandIcon name={brandOf(l)} className="size-4 shrink-0" />{l.label}<ArrowUpRight className="size-3.5" aria-hidden="true" /></a></li>
-            ))}
-            {config.resume.url && <li><a href={config.resume.url} download={config.resume.fileName} className={item}><Download className="size-4 shrink-0" aria-hidden="true" />{t.resume}</a></li>}
-          </Column>
+            {services.length > 0 && (
+              <Column title={content.copy.accessibility.servicesNav}>
+                {services.map((s) => <li key={s.slug}><Link to={servicePath(s)} aria-current={current(servicePath(s))} className={item}>{s.name}</Link></li>)}
+                <li><Link to="/services" className={`${item} font-semibold text-accent`}>{content.copy.servicesMenu.all}</Link></li>
+              </Column>
+            )}
+            <Column title={t.work}>
+              {content.projects.map((p) => <li key={p.slug}><Link to={`/projects/${p.slug}`} aria-current={current(`/projects/${p.slug}`)} className={item}>{p.name}</Link></li>)}
+            </Column>
+            <Column title={t.connect}>
+              {config.socialLinks.filter((l) => l.url).map((l) => (
+                <li key={l.id}><a href={l.url} target="_blank" rel="noreferrer" className={item}><BrandIcon name={brandOf(l)} className="size-4 shrink-0" />{l.label}<ArrowUpRight className="size-3.5" aria-hidden="true" /></a></li>
+              ))}
+              {config.resume.url && <li><a href={config.resume.url} download={config.resume.fileName} className={item}><Download className="size-4 shrink-0" aria-hidden="true" />{t.resume}</a></li>}
+            </Column>
+          </div>
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-4 border-t border-line-strong py-6 text-sm">
