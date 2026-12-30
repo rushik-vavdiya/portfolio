@@ -7,8 +7,6 @@ const SHOPIFY = 'I work with online stores in my job. As a Web Developer at KG K
 
 export const serviceContent = {
   'shopify-store-development': {
-    scene: 'store',
-    tagline: 'A new store your team can run',
     headline: 'A Shopify store that is ready to sell, and easy to run.',
     signs: ['You sell on Instagram or WhatsApp and orders get lost in the chat.', 'You have products ready, and no place of your own to sell them.', 'You tried a theme yourself and it never looked right.'],
     features: [
@@ -24,8 +22,6 @@ export const serviceContent = {
     proof: SHOPIFY,
   },
   'shopify-store-redesign': {
-    scene: 'redesign',
-    tagline: 'A clearer, faster version of your store',
     headline: 'Keep your store. Fix what stops people buying.',
     signs: ['Visitors look at products and leave without adding anything.', 'The store looks fine on a computer and awkward on a phone.', 'Years of apps and quick fixes have made it slow and untidy.'],
     features: [
@@ -41,8 +37,6 @@ export const serviceContent = {
     proof: SHOPIFY,
   },
   'shopify-theme-customization': {
-    scene: 'code',
-    tagline: 'One feature or fix, done properly',
     headline: 'The one thing your theme cannot do yet.',
     signs: ['You pay for an app each month to do something small.', 'Your theme has almost everything you need, except one feature.', 'Something broke after a theme update and nobody knows why.'],
     features: [
@@ -58,8 +52,6 @@ export const serviceContent = {
     proof: SHOPIFY,
   },
   'custom-online-store': {
-    scene: 'checkout',
-    tagline: 'Selling rules a ready-made platform cannot handle',
     headline: 'When your way of selling does not fit a ready-made shop.',
     signs: ['Your prices change by customer, quantity or size.', 'You bend your process to suit the platform, not the other way round.', 'Stock is counted in one place and sold in another.'],
     features: [
@@ -75,8 +67,6 @@ export const serviceContent = {
     proof: '',
   },
   'multi-vendor-marketplace': {
-    scene: 'market',
-    tagline: 'Many sellers, one storefront',
     headline: 'Bring many sellers together, without the chaos.',
     signs: ['You know good sellers who need customers, and customers who want choice.', 'You manage sellers by phone, spreadsheets and trust.', 'Nobody is sure who owns which stock, order or payment.'],
     features: [
@@ -92,8 +82,6 @@ export const serviceContent = {
     proof: '',
   },
   'full-stack-application': {
-    scene: 'stack',
-    tagline: 'Your product idea, from database to screen',
     headline: 'One developer for the whole product.',
     signs: ['You have an idea and no technical partner.', 'Your designer, front-end and back-end people keep blaming each other.', 'A prototype exists, and it is not something customers can use.'],
     features: [
@@ -109,8 +97,6 @@ export const serviceContent = {
     proof: '',
   },
   'business-website': {
-    scene: 'website',
-    tagline: 'A fast site that explains what you do',
     headline: 'A website that answers the question before they call.',
     signs: ['People ask for your website and you send a social media page.', 'Your current site is slow, dated or impossible to edit.', 'Visitors cannot tell what you do within a few seconds.'],
     features: [
@@ -126,8 +112,6 @@ export const serviceContent = {
     proof: 'You are looking at an example. This website has its own admin panel for text, colours and pages, and was designed and built the same way.',
   },
   'booking-and-rental-system': {
-    scene: 'booking',
-    tagline: 'Bookings without the phone calls',
     headline: 'Let customers book while you do the actual work.',
     signs: ['You check a diary or a chat before you can say yes.', 'Two customers have been promised the same thing.', 'Staff find out about a job by phone, often late.'],
     features: [
@@ -143,8 +127,6 @@ export const serviceContent = {
     proof: '',
   },
   'business-software-and-erp': {
-    scene: 'business',
-    tagline: 'One system instead of registers and sheets',
     headline: 'Your whole business in one place, in your own words.',
     signs: ['The same figure is written in three registers, and they never match.', 'You learn whether a job made money long after it is finished.', 'One person knows how everything works, and you worry when they are away.'],
     features: [
@@ -160,8 +142,6 @@ export const serviceContent = {
     proof: '',
   },
   'admin-panel-and-dashboard': {
-    scene: 'reports',
-    tagline: 'See and change everything in one place',
     headline: 'Stop asking a developer for every small change.',
     signs: ['Changing a price or a banner means sending someone an email.', 'You export data to a spreadsheet to answer simple questions.', 'Everyone shares one login, so nobody knows who changed what.'],
     features: [
@@ -177,8 +157,6 @@ export const serviceContent = {
     proof: '',
   },
   'payment-and-api-integration': {
-    scene: 'connect',
-    tagline: 'Make your tools talk to each other',
     headline: 'Type it once. Let your systems do the rest.',
     signs: ['Someone copies orders from one system into another every day.', 'Payments arrive, and matching them to orders takes an afternoon.', 'An old integration fails now and then, and nobody notices until later.'],
     features: [
@@ -194,8 +172,6 @@ export const serviceContent = {
     proof: '',
   },
   'ai-features-and-chatbots': {
-    scene: 'chat',
-    tagline: 'AI that saves time, with limits',
     headline: 'Put AI where it helps, and keep it where it is safe.',
     signs: ['Your team answers the same ten questions every day.', 'Customers write at night and hear back the next afternoon.', 'You want to use AI, and are not sure where it is worth it.'],
     features: [
@@ -211,8 +187,6 @@ export const serviceContent = {
     proof: '',
   },
   'live-updates-and-messaging': {
-    scene: 'live',
-    tagline: 'Everyone sees the change at once',
     headline: 'No refresh button. No “did you see my message?”',
     signs: ['Staff refresh the page all day to check for new orders.', 'Two people work on the same thing without knowing it.', 'Customers call to ask for a status you already have.'],
     features: [
@@ -228,8 +202,6 @@ export const serviceContent = {
     proof: '',
   },
   'speed-and-bug-fixing': {
-    scene: 'speed',
-    tagline: 'Find what is slow or broken, and fix it',
     headline: 'Find the real cause. Fix it once.',
     signs: ['Pages take so long that you apologise for them.', 'The same bug keeps coming back in a new place.', 'The original developer is gone and nobody dares to touch the code.'],
     features: [
@@ -245,8 +217,6 @@ export const serviceContent = {
     proof: '',
   },
   'maintenance-and-support': {
-    scene: 'care',
-    tagline: 'Someone who knows your project',
     headline: 'Your site keeps working. You keep working.',
     signs: ['Something breaks and you start searching for a developer again.', 'Updates are skipped because nobody is sure they are safe.', 'Small improvements wait for months on a list.'],
     features: [

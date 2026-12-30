@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { ChevronRight, ExternalLink, LogOut, Menu, X } from 'lucide-react'
+import '../services/serviceDetails.js'
 import Button from '../components/common/Button.jsx'
 import ThemeToggle from '../components/common/ThemeToggle.jsx'
 import { api, refresh, setToken } from '../services/api.js'

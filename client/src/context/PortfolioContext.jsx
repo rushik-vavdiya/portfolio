@@ -1,7 +1,8 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
+import { useLocation } from 'react-router-dom'
 import { useVisitorMode } from '../hooks/useVisitorMode.js'
 import { useColorScheme } from '../hooks/useColorScheme.js'
-import { buildPortfolio, fetchContent } from '../services/portfolioService.js'
+import { buildPortfolio, fetchContent, hasServiceDetails, onServiceDetails } from '../services/portfolioService.js'
 import { logoIcon } from '../utils/logos.js'
 import { themeVars } from '../utils/theme.js'
 import { PortfolioContext } from './portfolio-context.js'
@@ -33,7 +34,11 @@ export function PortfolioProvider({ children, initial = {}, initialMode, preview
 }
 
 function Provider({ saved, children, initialMode, preview }) {
-  const { config, content } = useMemo(() => buildPortfolio(saved), [saved])
+  // Service pages need the long service text, which is loaded together with that page.
+  const onService = useLocation().pathname.startsWith('/services/')
+  const readDetailed = () => onService && hasServiceDetails()
+  const detailed = useSyncExternalStore(onServiceDetails, readDetailed, readDetailed)
+  const { config, content } = useMemo(() => buildPortfolio(saved), [saved, detailed])
   const [visitorMode, setMode] = useVisitorMode(initialMode)
   // A preview always shows the view the admin picked.
   const mode = ((preview || config.allowVisitorModeSwitch) && visitorMode) || config.activeMode

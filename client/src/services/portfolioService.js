@@ -43,6 +43,21 @@ const extra = {
 }
 export const samples = Object.fromEntries(Object.entries(defaults).map(([key, value]) => [key, sampleOf(extra[key] ?? value)]))
 
+// The long text of the service pages arrives with the first page that needs it (see serviceDetails.js).
+let detailed = false
+const listeners = new Set()
+export const hasServiceDetails = () => detailed
+export function onServiceDetails(listener) {
+  listeners.add(listener)
+  return () => listeners.delete(listener)
+}
+export function addServiceDetails(services) {
+  defaults.services = services
+  samples.services = sampleOf(services)
+  detailed = true
+  listeners.forEach((listener) => listener())
+}
+
 // Opening text shipped with earlier versions. If it was never edited, the current text takes its place.
 const RETIRED = new Set([
   'I design, build and test complete products: a car rental platform that is live, a marketplace made of four apps, and an ERP covered by 96 automated tests. I currently work as a Web Developer at KG Krunch Solution.',

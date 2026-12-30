@@ -34,7 +34,11 @@ export function Messages({ onChange }) {
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="min-w-0">
               <h2 className="font-semibold text-ink">{m.subject}</h2>
-              <p className="break-all text-sm">{m.name} · {m.email} · {new Date(m.createdAt).toLocaleString()}</p>
+              <p className="flex flex-wrap gap-x-2 break-words text-sm">
+                <span>{m.name}</span>
+                <span className="min-w-0">{m.email}</span>
+                <span className="whitespace-nowrap">{new Date(m.createdAt).toLocaleString()}</span>
+              </p>
             </div>
             <div className="flex gap-2">
               <a className={iconButton} href={`mailto:${m.email}?subject=${encodeURIComponent(`Re: ${m.subject}`)}`} aria-label="Reply by email"><Mail className="size-4" aria-hidden="true" /></a>
@@ -68,7 +72,7 @@ export function Account({ email }) {
   }
   return (
     <form onSubmit={submit} className="max-w-sm space-y-4">
-      <p className="text-sm">Signed in as <span className="font-semibold text-ink">{email}</span></p>
+      <p className="text-sm">Signed in as <span className="block font-semibold text-ink">{email}</span></p>
       <label className="block text-sm font-semibold text-ink">Current password<input type="password" autoComplete="current-password" required className={`${input} mt-1.5`} value={current} onChange={(e) => setCurrent(e.target.value)} /></label>
       <label className="block text-sm font-semibold text-ink">New password<input type="password" autoComplete="new-password" required minLength={10} maxLength={72} aria-describedby="password-hint" className={`${input} mt-1.5`} value={next} onChange={(e) => setNext(e.target.value)} /></label>
       <p id="password-hint" className="-mt-2 text-xs text-faint">10 to 72 characters.</p>

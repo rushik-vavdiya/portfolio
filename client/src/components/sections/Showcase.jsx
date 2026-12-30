@@ -30,16 +30,16 @@ function Stage({ project, sizes, className }) {
 }
 
 const Links = ({ project, labels }) => (
-  <div className="mt-auto flex flex-wrap gap-3 pt-7">
+  <div className="mt-auto flex flex-wrap gap-3 pt-7 max-sm:flex-col max-sm:gap-2.5 max-sm:pt-6">
     <Button to={`/projects/${project.slug}`} variant="accent" icon={ArrowRight}>{labels.caseStudy}<span className="sr-only">: {project.name}</span></Button>
     {project.liveUrl && <Button href={project.liveUrl} target="_blank" rel="noreferrer" variant="secondary" icon={ArrowUpRight}>{labels.liveSite}<span className="sr-only">: {project.name}</span></Button>}
   </div>
 )
 
 const Facts = ({ items }) => items?.length > 0 && (
-  <dl className="mt-6 grid grid-cols-2 gap-5 border-t border-line pt-5">
+  <dl className="mt-6 grid grid-cols-2 gap-5 border-t border-line pt-5 max-sm:mt-5 max-sm:gap-0 max-sm:divide-x max-sm:divide-line max-sm:rounded-xl max-sm:border max-sm:bg-sunken max-sm:pt-0">
     {items.slice(0, 2).map((fact) => (
-      <div key={fact.label} className="flex flex-col-reverse justify-end">
+      <div key={fact.label} className="flex flex-col-reverse justify-end max-sm:px-3 max-sm:py-3.5 max-sm:text-center">
         <dt className="mt-1 text-sm leading-snug">{fact.label}</dt>
         <dd className="heading text-h3">{fact.value}</dd>
       </div>
@@ -67,7 +67,7 @@ export default function Showcase() {
                 <Subheading className={cn('heading mt-2', feature ? 'text-[clamp(1.75rem,1.4rem+1.4vw,2.5rem)] leading-tight' : 'text-h3')}>{p.name}</Subheading>
                 <p className="mt-3">{p.summary}</p>
                 <Facts items={p.facts} />
-                <div className="mt-6"><Tags items={p.stack.slice(0, feature ? 6 : 4)} /></div>
+                <div className="mt-6 max-sm:mt-4 max-sm:[&_.chip]:px-2.5 max-sm:[&_.chip]:py-0.5 max-sm:[&_.chip]:text-xs"><Tags items={p.stack.slice(0, feature ? 6 : 4)} /></div>
                 <Links project={p} labels={labels} />
               </div>
             </Reveal>

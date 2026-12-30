@@ -1,4 +1,5 @@
 import { MapPin } from 'lucide-react'
+import { Suspense } from 'react'
 import { cn } from '../../utils/cn.js'
 import { usePortfolio } from '../../hooks/usePortfolio.js'
 import Availability from '../common/Availability.jsx'
@@ -7,10 +8,8 @@ import Deep from '../common/Deep.jsx'
 import RiseText from '../common/RiseText.jsx'
 import { Container } from '../common/Section.jsx'
 import SocialLinks from '../common/SocialLinks.jsx'
-import Hoop from './Hoop.jsx'
-import LaunchVisual from './LaunchVisual.jsx'
+import { Hoop, LaunchVisual, StudioVisual } from './heroVisuals.js'
 import Portrait from './Portrait.jsx'
-import StudioVisual from './StudioVisual.jsx'
 
 export default function Hero() {
   const { config, content, mode } = usePortfolio()
@@ -38,7 +37,7 @@ export default function Hero() {
             <RiseText text={headline.text} />{' '}
             <em className="not-italic text-accent"><RiseText text={headline.emphasis} from={words} /></em>
           </h1>
-          <p className="enter mt-6 max-w-xl text-lead" style={{ '--n': 4 }}>{config.heroDescription[mode]}</p>
+          <p className="enter enter-lead mt-6 max-w-xl text-lead" style={{ '--n': 4 }}>{config.heroDescription[mode]}</p>
           <div className="enter mt-8 flex flex-col gap-3 sm:flex-row" style={{ '--n': 5 }}>
             <CtaButton cta={cta.primary} variant="accent" size="lg" />
             <CtaButton cta={cta.secondary} variant="secondary" size="lg" />
@@ -50,18 +49,20 @@ export default function Hero() {
           </div>
         </div>
         <div className={cn('min-w-0 lg:col-span-7', portrait && photo && '-mb-16 lg:-mb-20 lg:-mt-20 lg:self-end')}>
-          {visual === 'studio' && <StudioVisual />}
-          {visual === 'launch' && <LaunchVisual />}
-          {portrait && (photo ? <Portrait key={photo} photo={photo} alt={`${content.copy.accessibility.portrait} ${name}`} /> : <Hoop />)}
+          <Suspense fallback={null}>
+            {visual === 'studio' && <StudioVisual />}
+            {visual === 'launch' && <LaunchVisual />}
+            {portrait && (photo ? <Portrait key={photo} photo={photo} alt={`${content.copy.accessibility.portrait} ${name}`} /> : <Hoop />)}
+          </Suspense>
         </div>
       </Container>
 
       {facts.length > 0 && (
         <div className="relative border-t border-line">
           <Container>
-            <dl className="grid grid-cols-2 gap-x-6 gap-y-7 py-8 lg:grid-cols-4">
+            <dl className="grid grid-cols-2 gap-x-6 gap-y-7 py-8 max-sm:my-6 max-sm:gap-px max-sm:overflow-hidden max-sm:rounded-2xl max-sm:border max-sm:border-line max-sm:bg-line max-sm:py-0 lg:grid-cols-4">
               {facts.map((fact, i) => (
-                <div key={i} className="flex flex-col lg:border-l lg:border-line lg:pl-6 lg:first:border-0 lg:first:pl-0">
+                <div key={i} className="flex flex-col max-sm:items-center max-sm:bg-[var(--deep)] max-sm:px-3 max-sm:py-4 max-sm:text-center max-sm:odd:last:col-span-2 lg:border-l lg:border-line lg:pl-6 lg:first:border-0 lg:first:pl-0">
                   <dt className="order-2 mt-1 text-sm">{fact.label}</dt>
                   <dd className="heading order-1 text-[clamp(1.75rem,1.3rem+1.6vw,2.75rem)] leading-tight tabular-nums">{fact.value}</dd>
                 </div>

@@ -1,7 +1,9 @@
-import { StrictMode } from 'react'
+import { StrictMode, startTransition } from 'react'
+import { flushSync } from 'react-dom'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 import App from './App.jsx'
+import { preloadVisual } from './components/sections/heroVisuals.js'
 import { PortfolioProvider } from './context/PortfolioContext.jsx'
 import { readVisitorMode, validMode } from './hooks/useVisitorMode.js'
 import { preloadRoute } from './routes/AppRoutes.jsx'
@@ -34,13 +36,14 @@ const app = (
   </StrictMode>
 )
 
-if (hydrate) {
-  preloadRoute(window.location.pathname).then(
-    () => hydrateRoot(root, app),
-    () => createRoot(root).render(app),
-  )
-} else {
+const { pathname } = window.location
+const ready = Promise.all([preloadRoute(pathname), pathname === '/' && preloadVisual(config, shownMode)])
+const render = () => {
   root.replaceChildren()
-  createRoot(root).render(app)
-  preloadRoute(window.location.pathname).catch(() => {})
+  // Drawn in the same step, so the page is never blank in between.
+  flushSync(() => createRoot(root).render(app))
 }
+
+// The prerendered page stays on screen until this page's code is here, however slow the network or the API is.
+// Hydrating as a transition lets the browser handle taps and scrolling in between.
+ready.then(hydrate ? () => startTransition(() => { hydrateRoot(root, app) }) : render, render)

@@ -8,6 +8,7 @@ import BrandIcon, { brandOf } from '../common/BrandIcon.jsx'
 import CopyButton from '../common/CopyButton.jsx'
 import CtaButton from '../common/CtaButton.jsx'
 import Deep from '../common/Deep.jsx'
+import EmailText from '../common/EmailText.jsx'
 import { LogoMark, Wordmark } from '../common/Logo.jsx'
 import Reveal from '../common/Reveal.jsx'
 import { Container } from '../common/Section.jsx'
@@ -28,9 +29,9 @@ function EmailCard({ email, label, className = '' }) {
     <div className={`flex items-center gap-3 rounded-2xl border border-line-strong bg-[var(--deep)] py-3 pl-4 pr-2 sm:pl-3 sm:pr-3 ${className}`}>
       <a href={`mailto:${email}`} className="group flex min-w-0 flex-1 items-center gap-3 sm:gap-4">
         <span className="hidden size-11 shrink-0 items-center justify-center rounded-xl bg-accent text-on-accent sm:flex"><Mail className="size-5" aria-hidden="true" /></span>
-        <span className="min-w-0">
+        <span className="@container min-w-0 flex-1">
           <span className="block text-sm">{label}</span>
-          <span className="block font-semibold text-ink [overflow-wrap:anywhere] group-hover:text-accent sm:text-lg">{email}</span>
+          <span className="block text-[clamp(0.75rem,8cqi,1.125rem)] font-semibold text-ink group-hover:text-accent"><EmailText email={email} /></span>
         </span>
       </a>
       <CopyButton value={email} />

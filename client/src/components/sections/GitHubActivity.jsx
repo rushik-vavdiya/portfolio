@@ -30,7 +30,7 @@ export default function GitHubActivity() {
             <li key={i} className="flex">
               <a href={repo.url} target="_blank" rel="noreferrer" className="fill group flex w-full min-w-0 flex-col bg-card p-6 sm:p-8">
                 <span className="flex items-start justify-between gap-3">
-                  <span className="title break-all">{repo.name}</span>
+                  <span className="title min-w-0 break-words">{repo.name}</span>
                   <ArrowUpRight className="nudge size-4 shrink-0 text-faint" aria-hidden="true" />
                 </span>
                 <span className="mt-2">{repo.description}</span>

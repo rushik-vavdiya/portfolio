@@ -1,5 +1,6 @@
 import { Suspense, useEffect } from 'react'
 import { Route, Routes } from 'react-router-dom'
+import { preloadVisuals } from '../components/sections/heroVisuals.js'
 import { preloadSections } from '../components/sections/registry.js'
 import { pages, pageSections } from '../config/pages.js'
 import MainLayout from '../layouts/MainLayout.jsx'
@@ -42,7 +43,10 @@ export default function AppRoutes() {
   // Once the first page has settled, fetch the other pages, so the menu never waits for the network.
   useEffect(() => {
     if (window.location.pathname.startsWith('/admin') || navigator.connection?.saveData) return
-    const warm = () => [...pages.map((p) => p.path), '/projects/x', '/services/x'].forEach((path) => preloadRoute(path).catch(() => {}))
+    const warm = () => {
+      [...pages.map((p) => p.path), '/projects/x', '/services/x'].forEach((path) => preloadRoute(path).catch(() => {}))
+      preloadVisuals().catch(() => {})
+    }
     const start = () => (window.requestIdleCallback ? window.requestIdleCallback(warm, { timeout: 2500 }) : setTimeout(warm, 800))
     if (document.readyState === 'complete') start()
     else window.addEventListener('load', start, { once: true })

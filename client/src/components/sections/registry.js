@@ -1,11 +1,8 @@
 import { lazyWithPreload } from '../../utils/lazy.jsx'
-import Hero from './Hero.jsx'
-
-Hero.preload = () => Promise.resolve()
-Hero.isLoaded = () => true
 
 // Sections of one page share a chunk, so opening a page costs one request.
 const groups = {
+  hero: () => import('./groups/hero.js'),
   builds: () => import('./groups/builds.js'),
   home: () => import('./groups/home.js'),
   about: () => import('./groups/about.js'),
@@ -30,7 +27,7 @@ export const preloadSections = (ids) => Promise.all(ids.map((id) => sectionRegis
 
 // Maps the section ids used in the config to components.
 export const sectionRegistry = {
-  hero: Hero,
+  hero: section('hero', 'hero'),
   builds: section('builds', 'builds'),
   showcase: section('home', 'showcase'),
   process: section('home', 'process'),

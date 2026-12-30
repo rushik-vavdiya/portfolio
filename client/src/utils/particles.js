@@ -57,21 +57,9 @@ void main() {
 // When the last particle has landed, in seconds.
 export const SETTLED = 5
 
-function place({ tone, w, h }, width, height) {
-  const cell = Math.max(1.2, width / 400)
-  const list = []
-  for (let row = 0, y = 0; y < height; row++, y += cell * 0.9) {
-    for (let x = 0; x < width; x += cell) {
-      const px = x + (0.25 + Math.random() * 0.5) * cell + (row % 2) * cell * 0.5
-      const py = y + (0.25 + Math.random() * 0.5) * cell
-      const t = tone[Math.min(h - 1, Math.floor((py / height) * h)) * w + Math.min(w - 1, Math.floor((px / width) * w))]
-      if (t > 0 && Math.random() < 0.5 + t) list.push(px / width, py / height, t, Math.random(), Math.random(), Math.random(), Math.random())
-    }
-  }
-  return new Float32Array(list)
-}
-
-export function createParticles(canvas, picture, width, height) {
+// Starts preparing the graphics card. The returned function takes the particles once they are known,
+// so the shaders are ready by then instead of holding up the page.
+export function prepareParticles(canvas) {
   const gl = canvas.getContext('webgl', { alpha: true, antialias: false, depth: false, stencil: false, premultipliedAlpha: true, powerPreference: 'high-performance' })
   if (!gl) throw new Error('No WebGL')
   const program = gl.createProgram()
@@ -82,10 +70,13 @@ export function createParticles(canvas, picture, width, height) {
     gl.attachShader(program, shader)
   }
   gl.linkProgram(program)
+  return (points) => createParticles(canvas, gl, program, points)
+}
+
+function createParticles(canvas, gl, program, points) {
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program) || 'Shader failed')
   gl.useProgram(program)
 
-  const points = place(picture, width, height)
   const buffer = gl.createBuffer()
   gl.bindBuffer(gl.ARRAY_BUFFER, buffer)
   gl.bufferData(gl.ARRAY_BUFFER, points, gl.STATIC_DRAW)

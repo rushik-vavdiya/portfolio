@@ -2,33 +2,10 @@ import { useEffect, useRef, useState } from 'react'
 import { RotateCcw } from 'lucide-react'
 import { usePortfolio } from '../../hooks/usePortfolio.js'
 import { watchVisibility } from '../../hooks/useInView.js'
+import { createReader } from '../../utils/portraitPoints.js'
 import Image from '../common/Image.jsx'
 
 const RATIO = 5 / 7
-
-function loadForReading(src) {
-  return new Promise((resolve, reject) => {
-    const img = new window.Image()
-    img.crossOrigin = 'anonymous'
-    img.onload = () => resolve(img)
-    img.onerror = reject
-    img.src = src
-  })
-}
-
-function canRead(img) {
-  try {
-    const canvas = document.createElement('canvas')
-    canvas.width = 1
-    canvas.height = 1
-    const ctx = canvas.getContext('2d')
-    ctx.drawImage(img, 0, 0)
-    ctx.getImageData(0, 0, 1, 1)
-    return true
-  } catch {
-    return false
-  }
-}
 
 // The photo is only read, never shown. Fine silver particles float over the hero, flow together and form the
 // portrait, then make way for the mouse. Works with any photo, and only runs while it is on screen.
@@ -49,12 +26,16 @@ export default function Portrait({ photo, alt }) {
     let live = true
 
     async function begin() {
+      const reader = createReader()
+      cleanup.push(reader.stop)
       if (!img.complete) await new Promise((r) => { img.onload = r; img.onerror = r })
-      const [{ createParticles, SETTLED }, { readTones }] = await Promise.all([import('../../utils/particles.js'), import('../../utils/sketch.js')])
-      const source = canRead(img) ? img : await loadForReading(img.currentSrc || img.src)
+      const { prepareParticles, SETTLED } = await import('../../utils/particles.js')
       if (!live) return
+      const createParticles = prepareParticles(view)
       const size = picture.current.getBoundingClientRect()
-      const particles = createParticles(view, readTones(source, RATIO), size.width, size.height)
+      const points = await reader.read(img, RATIO, size.width, size.height)
+      if (!live) return
+      const particles = createParticles(points)
       cleanup.push(particles.destroy)
 
       const mouse = { x: -999, y: -999, power: 0, tiltX: 0, tiltY: 0 }
@@ -117,14 +98,17 @@ export default function Portrait({ photo, alt }) {
       }
 
       const hero = root.closest('section') ?? root
-      let outerBox = view.getBoundingClientRect()
-      let innerBox = picture.current.getBoundingClientRect()
-      const measure = () => {
-        outerBox = view.getBoundingClientRect()
-        innerBox = picture.current.getBoundingClientRect()
-      }
+      // Scrolling only marks the boxes as old. They are measured when the mouse next moves over the hero,
+      // which is at most once per frame, and never while the hero is off screen.
+      let outerBox = null
+      let innerBox = null
+      const forget = () => { outerBox = null }
       const move = (e) => {
         if (e.pointerType !== 'mouse') return
+        if (!outerBox) {
+          outerBox = view.getBoundingClientRect()
+          innerBox = picture.current.getBoundingClientRect()
+        }
         aim.x = e.clientX - outerBox.left
         aim.y = e.clientY - outerBox.top
         if (aim.power === 0) [mouse.x, mouse.y] = [aim.x, aim.y]
@@ -135,13 +119,13 @@ export default function Portrait({ photo, alt }) {
       const leave = () => { aim.power = aim.tiltX = aim.tiltY = 0 }
       hero.addEventListener('pointermove', move)
       hero.addEventListener('pointerleave', leave)
-      window.addEventListener('scroll', measure, { passive: true })
-      window.addEventListener('resize', measure)
+      window.addEventListener('scroll', forget, { passive: true })
+      window.addEventListener('resize', forget)
       cleanup.push(() => {
         hero.removeEventListener('pointermove', move)
         hero.removeEventListener('pointerleave', leave)
-        window.removeEventListener('scroll', measure)
-        window.removeEventListener('resize', measure)
+        window.removeEventListener('scroll', forget)
+        window.removeEventListener('resize', forget)
         cancelAnimationFrame(request)
       })
       cleanup.push(watchVisibility(root, (now) => {

@@ -6,6 +6,7 @@ import Availability from '../common/Availability.jsx'
 import BrandIcon, { brandOf } from '../common/BrandIcon.jsx'
 import CopyButton from '../common/CopyButton.jsx'
 import Section from '../common/Section.jsx'
+import EmailText from '../common/EmailText.jsx'
 import ContactForm from './ContactForm.jsx'
 
 const row = 'flex min-h-14 min-w-0 items-center gap-3.5 py-2 font-medium text-ink'
@@ -47,7 +48,7 @@ export default function Contact() {
         <div className="card min-w-0 p-4 shadow-soft sm:p-8 lg:col-span-4 lg:p-5 xl:p-8">
           <ul className="divide-y divide-line">
             <li className="flex items-center justify-between gap-2">
-              <a href={`mailto:${email}`} className={`${row} text-sm [overflow-wrap:anywhere] hover:text-accent sm:text-base lg:text-sm xl:text-base`}><Mark><Mail className="size-4" /></Mark><span>{email.split('@')[0]}<wbr />@{email.split('@')[1]}</span></a>
+              <a href={`mailto:${email}`} className={`${row} flex-1 hover:text-accent`}><Mark><Mail className="size-4" /></Mark><span className="@container min-w-0 flex-1"><span className="block text-[clamp(0.75rem,8cqi,1rem)]"><EmailText email={email} /></span></span></a>
               <CopyButton value={email} />
             </li>
             {config.socialLinks.filter((l) => l.url).map((l) => (

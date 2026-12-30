@@ -26,15 +26,16 @@ function blur(src, w, h, r) {
 
 // `ratio` is width / height of the frame, filled like `object-fit: cover; object-position: top`.
 // Returns a tone from 0 (empty) to 1 for every pixel. Throws when the browser may not read the image.
-export function readTones(img, ratio) {
+// Runs on the page or in a worker, where the picture is a bitmap and its shown size is passed in.
+export function readTones(img, ratio, naturalWidth = img.naturalWidth, naturalHeight = img.naturalHeight) {
   const w = W
   const h = Math.round(W / ratio)
-  const canvas = document.createElement('canvas')
+  const canvas = typeof document === 'undefined' ? new OffscreenCanvas(w, h) : document.createElement('canvas')
   canvas.width = w
   canvas.height = h
   const ctx = canvas.getContext('2d', { willReadFrequently: true })
-  const scale = Math.max(w / img.naturalWidth, h / img.naturalHeight)
-  ctx.drawImage(img, (w - img.naturalWidth * scale) / 2, 0, img.naturalWidth * scale, img.naturalHeight * scale)
+  const scale = Math.max(w / naturalWidth, h / naturalHeight)
+  ctx.drawImage(img, (w - naturalWidth * scale) / 2, 0, naturalWidth * scale, naturalHeight * scale)
   const { data } = ctx.getImageData(0, 0, w, h)
   const gray = new Float32Array(w * h)
   const solid = new Float32Array(w * h)

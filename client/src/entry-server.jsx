@@ -2,6 +2,7 @@ import { StrictMode } from 'react'
 import { prerender } from 'react-dom/static'
 import { StaticRouter } from 'react-router-dom'
 import App from './App.jsx'
+import { preloadVisual } from './components/sections/heroVisuals.js'
 import { groupNames, sectionRegistry } from './components/sections/registry.js'
 import { pages, pageSections } from './config/pages.js'
 import { PortfolioProvider } from './context/PortfolioContext.jsx'
@@ -21,7 +22,7 @@ export function publicPaths(saved = {}) {
 // Renders one public page to HTML, with the same markup the browser then hydrates.
 export async function render(url, saved = {}, preferredMode) {
   const { meta, mode, config, visitor, pathname } = metaFor(url, saved, preferredMode)
-  await preloadRoute(pathname)
+  await Promise.all([preloadRoute(pathname), pathname === '/' && preloadVisual(config, mode)])
   const { prelude } = await prerender(
     <StrictMode>
       <StaticRouter location={url}>

@@ -1,4 +1,5 @@
 import { validMode } from './hooks/useVisitorMode.js'
+import './services/serviceDetails.js'
 import { buildPortfolio } from './services/portfolioService.js'
 import { headHtml, pageMeta, robots, sitemap } from './utils/seo.js'
 
