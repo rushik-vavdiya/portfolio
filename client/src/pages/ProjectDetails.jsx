@@ -92,7 +92,7 @@ function CaseStudy({ project, next }) {
       {jumps.length > 1 && (
         <nav aria-label={project.name} className="sticky top-(--header-height) z-30 border-b border-line bg-paper">
           <Container>
-            <ul className="flex gap-1 overflow-x-auto py-2 [scrollbar-width:none]">
+            <ul className="flex gap-1 overflow-x-auto py-2 [scrollbar-width:none] max-lg:pr-10 max-lg:[mask-image:linear-gradient(90deg,#000_85%,transparent)]">
               {jumps.map(([id, title]) => <li key={id} className="shrink-0"><a href={`#${id}`} className="flex min-h-11 items-center rounded-full px-4 text-sm font-semibold text-ink hover:bg-accent-soft hover:text-accent">{title}</a></li>)}
             </ul>
           </Container>

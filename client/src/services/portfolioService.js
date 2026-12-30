@@ -97,6 +97,8 @@ export function resolve(key, saved) {
   if (key === 'config') {
     const current = saved.layoutVersion === portfolioConfig.layoutVersion
     value.layoutVersion = portfolioConfig.layoutVersion
+    // Content saved before an address was known holds it empty. To hide a link, remove it from the list.
+    value.socialLinks = value.socialLinks.map((link) => (link.url ? link : { ...link, url: portfolioConfig.socialLinks.find((d) => d.id === link.id)?.url ?? '' }))
     if (value.professionalTitle.freelance === OLD_TITLE) value.professionalTitle.freelance = portfolioConfig.professionalTitle.freelance
     if (!current) {
       for (const mode of ['job', 'freelance']) {

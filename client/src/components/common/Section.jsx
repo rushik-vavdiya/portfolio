@@ -10,6 +10,9 @@ export const Container = ({ className, children, ...props }) => (
   <div className={cn('container-site', className)} {...props}>{children}</div>
 )
 
+// "ready-made" stays on one line instead of breaking at its hyphen.
+const whole = (text) => text?.split(/(\S+-\S+)/).map((part, i) => (i % 2 ? <span key={i} className="whitespace-nowrap">{part}</span> : part))
+
 // The band that opens every inner page. `extra` sits beneath the introduction.
 function Opening({ id, label, heading, lead, action, extra }) {
   return (
@@ -50,7 +53,7 @@ export default function Section({ id, title, intro, children, action, extra, spl
         <Reveal className={split ? 'lg:sticky lg:top-28 lg:col-span-4 lg:self-start' : wide ? 'grid items-end gap-6 lg:grid-cols-12 lg:gap-12' : 'mx-auto flex max-w-3xl flex-col items-center text-center'}>
           <div className={wide ? 'max-w-2xl lg:col-span-7' : undefined}>
             {text.label && <p className="eyebrow">{text.label}</p>}
-            <h2 id={`${id}-title`} className="heading mt-3 text-h2">{heading}</h2>
+            <h2 id={`${id}-title`} className="heading mt-3 text-h2">{whole(heading)}</h2>
           </div>
           {(lead || action || extra) && (
             <div className={split ? 'mt-5' : wide ? 'flex flex-wrap items-center justify-between gap-5 lg:col-span-5' : 'mt-4 flex flex-col items-center gap-5'}>

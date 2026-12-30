@@ -36,11 +36,11 @@ const Links = ({ project, labels }) => (
 )
 
 const Facts = ({ items }) => items?.length > 0 && (
-  <dl className="mt-6 grid grid-cols-2 gap-5 border-t border-line pt-5 max-sm:mt-5 max-sm:gap-0 max-sm:divide-x max-sm:divide-line max-sm:rounded-xl max-sm:border max-sm:bg-sunken max-sm:pt-0">
+  <dl className="mt-6 grid grid-cols-2 gap-5 border-t border-line pt-5 max-sm:mt-5 max-sm:grid-cols-1 max-sm:gap-0 max-sm:divide-y max-sm:divide-line max-sm:rounded-xl max-sm:border max-sm:bg-sunken max-sm:pt-0">
     {items.slice(0, 2).map((fact) => (
-      <div key={fact.label} className="flex flex-col-reverse justify-end max-sm:px-3 max-sm:py-3.5 max-sm:text-center">
-        <dt className="mt-1 text-sm leading-snug">{fact.label}</dt>
-        <dd className="heading text-h3">{fact.value}</dd>
+      <div key={fact.label} className="flex flex-col-reverse justify-end max-sm:flex-row-reverse max-sm:items-center max-sm:gap-3 max-sm:px-3 max-sm:py-3">
+        <dt className="mt-1 text-sm leading-snug max-sm:mt-0 max-sm:flex-1">{fact.label}</dt>
+        <dd className="heading text-h3 max-sm:min-w-12 max-sm:shrink-0 max-sm:text-center max-sm:text-accent">{fact.value}</dd>
       </div>
     ))}
   </dl>

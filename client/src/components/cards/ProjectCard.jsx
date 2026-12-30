@@ -31,11 +31,11 @@ export default function ProjectCard({ project, priority, number }) {
           {project.githubUrl && <a href={project.githubUrl} target="_blank" rel="noreferrer" className="link px-2 max-sm:justify-center"><BrandIcon name="github" />{labels.code}<span className="sr-only">: {project.name}</span></a>}
         </div>
         {project.facts.length > 0 && (
-          <dl className="mt-6 grid grid-cols-2 gap-px self-stretch overflow-hidden rounded-xl border border-line bg-line">
+          <dl className="mt-6 divide-y divide-line self-stretch rounded-xl border border-line bg-sunken">
             {project.facts.map((fact) => (
-              <div key={fact.label} className="flex flex-col-reverse justify-end bg-sunken px-3 py-3.5 text-center odd:last:col-span-2">
-                <dt className="mt-1 text-sm leading-snug">{fact.label}</dt>
-                <dd className="heading text-h3 tabular-nums">{fact.value}</dd>
+              <div key={fact.label} className="flex flex-row-reverse items-center gap-3 px-3 py-3">
+                <dt className="flex-1 text-sm leading-snug">{fact.label}</dt>
+                <dd className="heading min-w-12 shrink-0 text-center text-h3 tabular-nums text-accent">{fact.value}</dd>
               </div>
             ))}
           </dl>

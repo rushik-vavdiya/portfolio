@@ -29,7 +29,7 @@ function LocalTime({ zone, label, zoneLabel }) {
   return (
     <li className={row}>
       <Mark><Clock className="size-4" /></Mark>
-      <span>{label}: <span className="tabular-nums">{time}</span> <span className="font-normal text-faint">({zoneLabel})</span></span>
+      <span>{label}: <span className="tabular-nums">{time}</span> <span className="inline-block font-normal text-faint">({zoneLabel})</span></span>
     </li>
   )
 }

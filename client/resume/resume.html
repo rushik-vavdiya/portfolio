@@ -5,103 +5,88 @@
 <meta charset="utf-8">
 <title>Rushik Vavdiya — Resume</title>
 <style>
-  @page { size: A4; margin: 0; }
+  @page { size: A4; margin: 30px 44px 20px 45px; }
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { width: 210mm; height: 297mm; font: 9.6pt/1.45 "Segoe UI", Arial, sans-serif; color: #24293a; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { width: 704px; font: 12.4px/15.5px Calibri, Carlito, sans-serif; color: #333; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   a { color: inherit; text-decoration: none; }
-  header { background: #0e1a33; color: #fff; padding: 11mm 14mm 9mm; }
-  h1 { font: 500 29pt/1.1 Georgia, "Times New Roman", serif; letter-spacing: -0.01em; }
-  .role { color: #8fb2ff; font-size: 11pt; font-weight: 600; margin-top: 1.5mm; }
-  .contact { display: flex; flex-wrap: wrap; gap: 1mm 6mm; margin-top: 4mm; font-size: 9pt; color: #d3daea; list-style: none; }
-  .contact b { color: #fff; font-weight: 600; }
-  main { padding: 6mm 14mm 0; }
-  section { margin-bottom: 4.6mm; }
-  h2 { display: flex; align-items: center; gap: 3mm; color: #2451d1; font-size: 9pt; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 2.4mm; }
-  h2::after { content: ""; flex: 1; height: 1px; background: #d9dfee; }
-  .head { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
-  h3 { font-size: 10.8pt; color: #0e1a33; }
-  h3 span { font-weight: 400; color: #5b6278; font-size: 9.4pt; }
-  .meta { font-size: 8.8pt; color: #5b6278; white-space: nowrap; }
-  .meta a { color: #2451d1; font-weight: 600; }
-  ul.points { padding-left: 4mm; margin-top: 1mm; }
-  ul.points li { margin-bottom: 0.4mm; }
-  ul.points li::marker { color: #2451d1; }
-  .stack { font-size: 8.6pt; color: #5b6278; margin-top: 0.8mm; }
-  article + article { margin-top: 3.2mm; }
-  dl { display: grid; grid-template-columns: 34mm 1fr; gap: 1.2mm 3mm; }
-  dt { font-weight: 600; color: #0e1a33; }
+  a.u { text-decoration: underline; }
+  h1 { font-size: 28px; line-height: 32px; color: #1a1a1a; }
+  .role { font-size: 15.33px; line-height: 21px; font-weight: 700; color: #1a1a1a; margin-top: 1px; }
+  .contact { font-size: 13.06px; line-height: 16px; margin-top: 2px; }
+  .contact i { font-style: normal; padding: 0 7px; }
+  h2 { font-size: 14.4px; line-height: 17px; color: #1a1a1a; border-bottom: 1px solid #999; padding-bottom: 3px; margin: 8px 0 5px; }
+  dl { display: grid; grid-template-columns: 101px 1fr; row-gap: 1.6px; }
+  dt, h3, .row { font-weight: 700; color: #1a1a1a; }
+  h3 { font-size: 12.4px; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; }
+  .row span { font-weight: 400; color: #333; }
+  .sub { font-style: italic; }
+  ul { list-style: none; margin-top: 2px; }
+  li { position: relative; padding-left: 15px; }
+  li::before { content: "•"; position: absolute; left: 2px; }
+  article + article { margin-top: 8px; }
+  code { font-family: Consolas, monospace; font-size: 12px; }
 </style>
 </head>
 <body>
 <header>
-  <h1>Rushik Vavdiya</h1>
-  <p class="role">Full-Stack (MERN) Developer</p>
-  <ul class="contact">
-    <li><a href="mailto:rushik.dev0@gmail.com">rushik.dev0@gmail.com</a></li>
-    <li>Surat, Gujarat, India</li>
-    <li><b>Portfolio:</b> <a href="https://rushik-vavdiya.vercel.app">rushik-vavdiya.vercel.app</a></li>
-    <li><b>GitHub:</b> <a href="https://github.com/rushik-vavdiya">github.com/rushik-vavdiya</a></li>
-  </ul>
+  <h1>RUSHIK VAVDIYA</h1>
+  <p class="role">Node.js Backend Developer | MERN Stack | REST APIs &amp; Authentication</p>
+  <p class="contact">Surat, Gujarat, India<i>|</i>+91 72839 98915<i>|</i><a href="mailto:rushikvavdiya0@gmail.com">rushikvavdiya0@gmail.com</a><i>|</i>Open to remote or on-site (Surat)</p>
+  <p class="contact">Portfolio: <a class="u" href="https://rushik-vavdiya-portfolio.vercel.app">rushik-vavdiya-portfolio.vercel.app</a><i>|</i><a class="u" href="https://www.linkedin.com/in/rushik-vavdiya-616423358">linkedin.com/in/rushik-vavdiya-616423358</a><i>|</i><a class="u" href="https://github.com/rushik-vavdiya">github.com/rushik-vavdiya</a></p>
 </header>
-<main>
-  <section>
-    <h2>Profile</h2>
-    <p>Full-stack developer who designs, builds, tests and deploys complete web products with React, Node.js and MongoDB, with a focus on correct data: money, stock and bookings. Built a live bookkeeping app, a live car rental platform and a four-app marketplace. Currently a Web Developer at KG Krunch Solution.</p>
-  </section>
 
-  <section>
-    <h2>Experience</h2>
-    <article>
-      <div class="head"><h3>Web Developer <span>· KG Krunch Solution</span></h3><p class="meta">June 2026 – Present</p></div>
-      <ul class="points">
-        <li>Build responsive business websites that are clear and easy to update.</li>
-        <li>Build e-commerce websites, from product pages to cart and checkout.</li>
-        <li>Customize Shopify themes with Liquid and JavaScript, including new sections and features.</li>
-        <li>Improve page speed and the experience on phones.</li>
-      </ul>
-    </article>
-  </section>
+<h2>PROFESSIONAL SUMMARY</h2>
+<p>MERN stack developer specialising in Node.js back ends. Independently designed and built ORLA, a live multi-vendor e-commerce platform with a 21-module Express and MongoDB REST API serving four role-based React applications, including JWT authentication, Razorpay payments and real-time updates over Socket.IO. Brings six months of professional web development experience across 10+ Shopify client stores, with a strong focus on secure, maintainable code: input validation, consistent error handling, role-based access control and clean schema design.</p>
 
-  <section>
-    <h2>Projects</h2>
-    <article>
-      <div class="head"><h3>HisabFlow <span>· Bookkeeping and finance</span></h3><p class="meta"><a href="https://hisabflow-client.vercel.app">Live site</a> · <a href="https://github.com/rushik-vavdiya/HisabFlow">Code</a></p></div>
-      <ul class="points">
-        <li>Built accounts, bills, loans with EMI schedules, budgets, invoices, reports and team workspaces with roles.</li>
-        <li>Kept money exact with whole-paise amounts and ledger entries that are reversed, never edited.</li>
-        <li>Saved each payment once, using database transactions and idempotency keys; covered by 30 automated tests.</li>
-      </ul>
-      <p class="stack">React, Redux Toolkit, Tailwind CSS, Node.js, Express.js, MongoDB, Zod, Recharts</p>
-    </article>
-    <article>
-      <div class="head"><h3>GoCruze <span>· Car rental and travel booking</span></h3><p class="meta"><a href="https://gocruze.vercel.app">Live site</a> · <a href="https://github.com/rushik-vavdiya/GoCruze">Code</a></p></div>
-      <ul class="points">
-        <li>Built and deployed customer, driver and admin areas with live updates and push notifications.</li>
-        <li>Prevented double bookings when requests arrive together, using a per-car revision inside a transaction.</li>
-        <li>Stored sessions as hashes with token rotation, and added a support chatbot using the Gemini API.</li>
-      </ul>
-      <p class="stack">React, Node.js, Express.js, MongoDB, Socket.IO, Gemini API, Vercel, Render</p>
-    </article>
-    <article>
-      <div class="head"><h3>ORLA <span>· Multi-vendor marketplace</span></h3><p class="meta"><a href="https://github.com/rushik-vavdiya/ORLA">Code</a></p></div>
-      <ul class="points">
-        <li>Built customer, seller, admin and delivery apps on one shared codebase and login.</li>
-        <li>Prevented overselling by reducing stock in the same transaction as the order, and verified Razorpay payments on the server.</li>
-        <li>Built a companion CRM as a separate service with an API, signed webhooks and an SDK, covered by 136 tests.</li>
-      </ul>
-      <p class="stack">React, Redux Toolkit, Tailwind CSS, Node.js, Express.js, MongoDB, Socket.IO, Razorpay</p>
-    </article>
-  </section>
+<h2>TECHNICAL SKILLS</h2>
+<dl>
+  <dt>Languages:</dt><dd>JavaScript (ES6+), HTML5, CSS3, Liquid</dd>
+  <dt>Backend:</dt><dd>Node.js, Express.js, REST API design, JWT authentication</dd>
+  <dt>Database:</dt><dd>MongoDB, Mongoose (schema design, indexes, aggregation pipelines)</dd>
+  <dt>Frontend:</dt><dd>React, Redux Toolkit, React Router, Tailwind CSS, Axios</dd>
+  <dt>Security:</dt><dd>bcrypt, httpOnly cookies, CORS, rate limiting</dd>
+  <dt>Tools:</dt><dd>Git, GitHub, Vercel</dd>
+  <dt>E-commerce:</dt><dd>Shopify theme development, Liquid templates, custom theme sections</dd>
+</dl>
 
-  <section>
-    <h2>Skills</h2>
-    <dl>
-      <dt>Frontend</dt><dd>React, Next.js, Redux Toolkit, JavaScript, HTML, CSS, Tailwind CSS</dd>
-      <dt>Backend and data</dt><dd>Node.js, Express.js, REST APIs, Socket.IO, MongoDB, Mongoose, JWT, Zod</dd>
-      <dt>Commerce</dt><dd>E-commerce websites, Shopify theme customization, Liquid, payment integration</dd>
-      <dt>Tools</dt><dd>Git, GitHub, Vitest, Vercel, Render, API and AI integrations</dd>
-    </dl>
-  </section>
-</main>
+<h2>EXPERIENCE</h2>
+<p class="row">Web Developer, KG Krunch Solution <span>Jun 2026 – Dec 2026</span></p>
+<p class="sub">Surat, Gujarat (On-site)</p>
+<ul>
+  <li>Customised Shopify themes for 10+ client stores, adapting Liquid templates, sections and snippets to each brand’s design.</li>
+  <li>Developed reusable theme sections and blocks that merchants configure in the Shopify theme editor without writing code.</li>
+  <li>Implemented storefront features in JavaScript, including cart interactions, product variant selection and filtering.</li>
+  <li>Launched new stores end to end (products, collections, apps and settings), resolved responsive CSS issues across devices, and delivered client change requests and bug fixes.</li>
+</ul>
+
+<h2>PROJECTS</h2>
+<article>
+  <p class="row">ORLA – Multi-vendor E-commerce Platform <span>Solo project</span></p>
+  <p class="sub">Node.js, Express, MongoDB, Mongoose, React, Redux Toolkit, Socket.IO, Razorpay, Cloudinary&nbsp; | &nbsp;<a class="u" href="https://orla-store.vercel.app/">orla-store.vercel.app</a>&nbsp; | &nbsp;<a class="u" href="https://github.com/rushik-vavdiya/orla">github.com/rushik-vavdiya/orla</a></p>
+  <ul>
+    <li>Architected a REST API of 21 feature modules (auth, products, variants, cart, orders, payments, delivery, reviews, admin), each layered into routes, controllers, services and Mongoose models, with Zod validation on every request and a consistent JSON error format.</li>
+    <li>Secured authentication with JWT access tokens and hashed refresh-token sessions in httpOnly cookies, plus Google sign-in, OTP password reset and role-based access for customers, sellers, delivery partners and admins (sellers and partners require admin approval).</li>
+    <li>Integrated Razorpay checkout with server-side signature verification before order creation; each seller’s items progress through six status stages, and cancelled orders restore stock.</li>
+    <li>Delivered real-time updates with Socket.IO (JWT-verified connections; user, admin and city-based delivery rooms) and a delivery workflow where partners accept jobs and scan barcodes on PDF shipping labels generated with PDFKit and bwip-js.</li>
+    <li>Built an admin analytics endpoint returning totals, daily trends and order-status counts from a single MongoDB <code>$facet</code> aggregation, filterable by date range.</li>
+    <li>Developed four React apps (store, seller, admin, delivery) on shared Redux Toolkit slices and components; hardened the API with Helmet, CORS, rate limiting and an Origin check on token refresh.</li>
+  </ul>
+</article>
+<article>
+  <p class="row">GoCruze – Car Rental Website <span>Solo project</span></p>
+  <p class="sub">Node.js, Express, MongoDB, Mongoose, React, Tailwind CSS, Cloudinary, Nodemailer&nbsp; | &nbsp;<a class="u" href="https://gocruze.vercel.app/">gocruze.vercel.app</a></p>
+  <ul>
+    <li>Built a MERN car rental platform where customers browse cars, choose dates and a self-drive or with-driver plan, and book online, backed by a modular API (auth, cars, bookings, drivers, documents, locations, reviews, admin) with Zod validation.</li>
+    <li>Engineered the booking logic to reject past or invalid dates, block cars in service and prevent double bookings through overlapping date-range checks, with daily and per-kilometre pricing and customer cancellations.</li>
+    <li>Implemented JWT access tokens with rotating refresh-token sessions, email OTP verification, password reset and role-based access for users, drivers and admins (driver applications require admin approval).</li>
+    <li>Created an admin panel to manage cars, categories, pickup locations, users, documents and bookings, with a dashboard of user counts by role; handled image and document uploads with Multer and Cloudinary.</li>
+    <li>Developed the React front end with Tailwind CSS, protected routes and a login modal; secured the API with Helmet, CORS and rate limiting.</li>
+  </ul>
+</article>
+
+<h2>EDUCATION</h2>
+<p class="row">B.Sc. in Computer Applications &amp; Information Technology <span>2023 – 2026</span></p>
+<p>Sardar Patel University, Vallabh Vidyanagar, Gujarat&nbsp; | &nbsp;CGPA: 7.0</p>
 </body>
 </html>

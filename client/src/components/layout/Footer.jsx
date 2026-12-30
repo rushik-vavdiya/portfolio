@@ -13,7 +13,7 @@ import { LogoMark, Wordmark } from '../common/Logo.jsx'
 import Reveal from '../common/Reveal.jsx'
 import { Container } from '../common/Section.jsx'
 
-const item = 'inline-flex min-h-9 items-center gap-2 text-[0.9375rem] text-body hover:text-ink aria-[current=page]:text-accent'
+const item = 'inline-flex min-h-9 items-center gap-2 py-1.5 text-[0.9375rem] leading-snug text-body hover:text-ink aria-[current=page]:text-accent'
 
 function Column({ title, children }) {
   return (

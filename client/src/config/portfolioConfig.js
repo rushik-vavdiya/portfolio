@@ -180,7 +180,7 @@ export const portfolioConfig = {
   // A link with an empty url is hidden.
   socialLinks: [
     { id: 'github', label: 'GitHub', url: 'https://github.com/rushik-vavdiya' },
-    { id: 'linkedin', label: 'LinkedIn', url: '' },
+    { id: 'linkedin', label: 'LinkedIn', url: 'https://www.linkedin.com/in/rushik-vavdiya-616423358' },
   ],
 
   // Light is the default. Visitors can switch, and their choice is remembered.

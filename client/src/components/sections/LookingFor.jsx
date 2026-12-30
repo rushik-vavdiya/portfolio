@@ -17,8 +17,8 @@ export default function LookingFor() {
   const { labels } = content.copy
   return (
     <Section id="looking">
-      <ul className="flex flex-wrap gap-x-8 gap-y-1">
-        {roles.map((role) => <li key={role} className="heading text-h3">{role}</li>)}
+      <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {roles.map((role) => <li key={role} className="heading flex items-center rounded-xl border border-line-strong border-l-4 border-l-accent bg-card px-4 py-3 text-xl">{role}</li>)}
       </ul>
       <div className="mt-10 grid gap-grid md:grid-cols-2">
         <Column title={labels.bring} items={bring} />
