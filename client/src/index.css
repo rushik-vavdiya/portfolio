@@ -125,6 +125,11 @@ html[data-theme="dark"] {
   color: var(--body);
 }
 
+/* The page's own background, kept for deep areas that fade into it. */
+html { --page-paper: var(--paper); }
+/* Only in the dark theme: on a light page the fade would turn muddy behind the chips. */
+html[data-theme="dark"] .ribbon-join { background: linear-gradient(var(--deep) 40%, var(--page-paper)); }
+
 @theme {
   /* Type scale */
   --text-display: clamp(2.75rem, 1.55rem + 5vw, 5.75rem);
