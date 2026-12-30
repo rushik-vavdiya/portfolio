@@ -49,12 +49,12 @@ void main() {
 
   // On a light page the dots work like ink on paper: the darker the photo, the more ink. They are blue-grey and fine,
   // which keeps the picture soft while the hair and features still read clearly.
-  float dark = 1.0 - smoothstep(0.08, 0.92, tone);
-  vec3 ink = mix(vec3(0.36, 0.45, 0.62), vec3(0.13, 0.19, 0.33), dark);
-  float inked = mix(dust, mix(0.18, 0.92, dark) * hold, e);
+  float dark = 1.0 - smoothstep(0.16, 0.86, tone);
+  vec3 ink = mix(vec3(0.42, 0.51, 0.68), vec3(0.19, 0.26, 0.43), dark);
+  float inked = mix(dust, mix(0.1, 0.86, dark) * hold, e);
   shade = mix(shade, ink, onLight);
   alpha = mix(alpha, inked, onLight);
-  gl_PointSize = mix(gl_PointSize, density * (mix(1.3, 1.7, dark) + (1.0 - e) * seed.w * 0.5), onLight);
+  gl_PointSize = mix(gl_PointSize, density * (mix(1.25, 1.65, dark) + (1.0 - e) * seed.w * 0.5), onLight);
   color = vec4(shade * alpha, alpha);
 }`
 
