@@ -7,7 +7,7 @@ import Image from '../common/Image.jsx'
 
 const RATIO = 5 / 7
 
-// The photo is only read, never shown. Fine silver particles float over the hero, flow together and form the
+// The photo is only read, never shown. Fine particles float over the hero, flow together and form the
 // portrait, then make way for the mouse. Works with any photo, and only runs while it is on screen.
 export default function Portrait({ photo, alt }) {
   const { content } = usePortfolio()
@@ -57,6 +57,11 @@ export default function Portrait({ photo, alt }) {
       const watcher = new ResizeObserver(fit)
       watcher.observe(view)
       cleanup.push(() => watcher.disconnect())
+
+      // A portrait at rest is drawn again when the theme changes.
+      const themed = new MutationObserver(() => particles.draw(clock, mouse))
+      themed.observe(document.documentElement, { attributeFilter: ['data-theme'] })
+      cleanup.push(() => themed.disconnect())
 
       const lost = () => setStage('plain')
       view.addEventListener('webglcontextlost', lost)

@@ -9,6 +9,7 @@ uniform float time;
 uniform float density;
 uniform vec3 mouse;
 uniform vec2 tilt;
+uniform float onLight;
 varying vec4 color;
 
 void main() {
@@ -44,7 +45,14 @@ void main() {
   float dust = smoothstep(0.0, 0.9, time) * (seed.w > 0.82 ? 0.55 : 0.07);
   float alpha = mix(dust, mix(0.3, 1.0, tone) * hold, e);
   vec3 silver = mix(vec3(0.42, 0.48, 0.6), vec3(0.97, 0.98, 1.0), smoothstep(0.0, 0.85, tone));
-  color = vec4(mix(vec3(0.8, 0.84, 0.92), silver, e) * alpha, alpha);
+  vec3 shade = mix(vec3(0.8, 0.84, 0.92), silver, e);
+
+  // On a light page the dots are dark ink, strongest where the photo is dark, so it does not look like a negative.
+  vec3 ink = mix(vec3(0.05, 0.08, 0.15), vec3(0.32, 0.38, 0.52), smoothstep(0.0, 0.85, tone));
+  float inked = mix(dust, mix(1.0, 0.16, tone) * hold, e);
+  shade = mix(shade, ink, onLight);
+  alpha = mix(alpha, inked, onLight);
+  color = vec4(shade * alpha, alpha);
 }`
 
 const FRAGMENT = `
@@ -87,7 +95,7 @@ function createParticles(canvas, gl, program, points) {
   }
   gl.enable(gl.BLEND)
   gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
-  const at = Object.fromEntries(['view', 'frame', 'time', 'density', 'mouse', 'tilt'].map((name) => [name, gl.getUniformLocation(program, name)]))
+  const at = Object.fromEntries(['view', 'frame', 'time', 'density', 'mouse', 'tilt', 'onLight'].map((name) => [name, gl.getUniformLocation(program, name)]))
   const count = points.length / 7
   let sized = ''
 
@@ -110,6 +118,7 @@ function createParticles(canvas, gl, program, points) {
     },
     draw(time, mouse) {
       gl.uniform1f(at.time, time)
+      gl.uniform1f(at.onLight, document.documentElement.dataset.theme === 'dark' ? 0 : 1)
       gl.uniform3f(at.mouse, mouse.x, mouse.y, mouse.power)
       gl.uniform2f(at.tilt, mouse.tiltX, mouse.tiltY)
       gl.clearColor(0, 0, 0, 0)

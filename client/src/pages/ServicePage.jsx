@@ -80,7 +80,7 @@ function Service({ service, index }) {
       )}
 
       {service.features.length > 0 && (
-        <section aria-labelledby="features" className="bg-sunken">
+        <section aria-labelledby="features">
           <Container className="py-section">
             <Reveal><Heading id="features">{t.features}</Heading></Reveal>
             <ul className="mt-10 grid gap-grid sm:grid-cols-2 lg:mt-14 lg:grid-cols-3">
@@ -95,7 +95,7 @@ function Service({ service, index }) {
                 const box = 'card-pad flex h-full flex-col rounded-2xl'
                 return (
                   <Reveal as="li" key={i} delay={(i % 3) * 80} className={cn(i === 0 && 'sm:col-span-2')}>
-                    {i === 0 ? <Deep className={box}>{inner}</Deep> : <div className={cn(box, 'border border-line bg-card')}>{inner}</div>}
+                    <div className={cn(box, 'border bg-card', i === 0 ? 'border-accent' : 'border-line')}>{inner}</div>
                   </Reveal>
                 )
               })}
@@ -185,7 +185,7 @@ function Service({ service, index }) {
       )}
 
       {related.length > 0 && (
-        <section aria-labelledby="related" className="bg-sunken">
+        <section aria-labelledby="related">
           <Container className="py-section">
             <h2 id="related" className="heading text-h3">{t.related}</h2>
             <ul className="mt-8 grid gap-grid md:grid-cols-3">

@@ -192,7 +192,7 @@ function CaseStudy({ project, next }) {
       </Container>
 
       {next && (
-        <Link to={`/projects/${next.slug}`} className="fill group block border-t border-line-strong bg-sunken">
+        <Link to={`/projects/${next.slug}`} className="fill group block border-t border-line-strong">
           <Container className="grid items-center gap-6 py-12 sm:py-16 md:grid-cols-[1fr_minmax(0,22rem)]">
             <span>
               <span className="eyebrow block">{t.next}</span>

@@ -62,7 +62,7 @@ export default function Hero() {
           <Container>
             <dl className="grid grid-cols-2 gap-x-6 gap-y-7 py-8 max-sm:my-6 max-sm:gap-px max-sm:overflow-hidden max-sm:rounded-2xl max-sm:border max-sm:border-line max-sm:bg-line max-sm:py-0 lg:grid-cols-4">
               {facts.map((fact, i) => (
-                <div key={i} className="flex flex-col max-sm:items-center max-sm:bg-[var(--deep)] max-sm:px-3 max-sm:py-4 max-sm:text-center max-sm:odd:last:col-span-2 lg:border-l lg:border-line lg:pl-6 lg:first:border-0 lg:first:pl-0">
+                <div key={i} className="flex flex-col max-sm:items-center max-sm:bg-paper max-sm:px-3 max-sm:py-4 max-sm:text-center max-sm:odd:last:col-span-2 lg:border-l lg:border-line lg:pl-6 lg:first:border-0 lg:first:pl-0">
                   <dt className="order-2 mt-1 text-sm">{fact.label}</dt>
                   <dd className="heading order-1 text-[clamp(1.75rem,1.3rem+1.6vw,2.75rem)] leading-tight tabular-nums">{fact.value}</dd>
                 </div>

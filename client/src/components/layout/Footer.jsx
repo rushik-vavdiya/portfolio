@@ -26,7 +26,7 @@ function Column({ title, children }) {
 
 function EmailCard({ email, label, className = '' }) {
   return (
-    <div className={`flex items-center gap-3 rounded-2xl border border-line-strong bg-[var(--deep)] py-3 pl-4 pr-2 sm:pl-3 sm:pr-3 ${className}`}>
+    <div className={`flex items-center gap-3 rounded-2xl border border-line-strong bg-paper py-3 pl-4 pr-2 sm:pl-3 sm:pr-3 ${className}`}>
       <a href={`mailto:${email}`} className="group flex min-w-0 flex-1 items-center gap-3 sm:gap-4">
         <span className="hidden size-11 shrink-0 items-center justify-center rounded-xl bg-accent text-on-accent sm:flex"><Mail className="size-5" aria-hidden="true" /></span>
         <span className="@container min-w-0 flex-1">
@@ -54,8 +54,8 @@ export default function Footer() {
   const services = sections.includes('services') ? serviceGroups(content.services).flatMap((group) => group.items.slice(0, 2)) : []
 
   return (
-    // The footer sits on the deep field, so the page ends the way it opened.
-    <Deep as="footer" className="defer-render overflow-hidden">
+    // A line sets the footer apart; the background is the same as the page.
+    <Deep as="footer" className="defer-render overflow-hidden border-t border-line">
       <Container className="pt-14 sm:pt-20">
         {showCta && (
           <Reveal as="section" aria-labelledby="footer-cta" className="footer-panel mb-14 grid items-center gap-10 rounded-3xl border border-line-strong p-6 sm:mb-20 sm:p-10 lg:grid-cols-12 lg:gap-12 lg:p-14">

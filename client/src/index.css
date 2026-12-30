@@ -46,7 +46,7 @@
   --deep: var(--deep-base);
   --paper: color-mix(in srgb, var(--deep-base) 4%, #ffffff);
   --card: #ffffff;
-  --sunken: color-mix(in srgb, var(--deep-base) 9%, #ffffff);
+  --sunken: var(--paper);
   --ink: #131616;
   --body: #454a49;
   --faint: #5a6160;
@@ -87,13 +87,13 @@ html[data-theme="dark"] {
   --deep: color-mix(in srgb, var(--deep-base) 55%, #0b0d0c);
   --paper: color-mix(in srgb, var(--deep-base) 9%, #0c0e0d);
   --card: color-mix(in srgb, var(--deep-base) 20%, #141716);
-  --sunken: color-mix(in srgb, var(--deep-base) 16%, #0f1211);
+  --sunken: var(--paper);
 }
 
 [data-theme="dark"] {
   --paper: #0f1211;
   --card: #171b19;
-  --sunken: #131715;
+  --sunken: var(--paper);
   --ink: #eff3f0;
   --body: #b3bcb7;
   --faint: #929c97;
@@ -111,24 +111,8 @@ html[data-theme="dark"] {
   color-scheme: dark;
 }
 
-/* The deep field: header, page openings, project panels and footer. */
-.deep {
-  --paper: var(--deep);
-  --card: color-mix(in srgb, #ffffff 7%, var(--deep));
-  --sunken: color-mix(in srgb, #000000 18%, var(--deep));
-  --ink: #f7f8f8;
-  --body: #cfd5d3;
-  --faint: #b3bcb9;
-  --line: rgb(255 255 255 / 0.14);
-  --line-strong: rgb(255 255 255 / 0.3);
-  background: var(--deep);
-  color: var(--body);
-}
-
-/* The page's own background, kept for deep areas that fade into it. */
-html { --page-paper: var(--paper); }
-/* Only in the dark theme: on a light page the fade would turn muddy behind the chips. */
-html[data-theme="dark"] .ribbon-join { background: linear-gradient(var(--deep) 40%, var(--page-paper)); }
+/* Header, page openings and footer. They share the page's one background and follow the theme. */
+.deep { background: var(--paper); color: var(--body); }
 
 @theme {
   /* Type scale */
@@ -402,10 +386,6 @@ html[data-theme="dark"] .ribbon-join { background: linear-gradient(var(--deep) 4
 
 /* Selected work: the colour behind each product's screens. */
 .stage { background: linear-gradient(140deg, var(--accent-soft), color-mix(in srgb, var(--accent) 34%, var(--accent-soft))); }
-.stage[data-tint="booking"] { background: linear-gradient(140deg, #fff0cf, #f9b572); }
-.stage[data-tint="commerce"] { background: linear-gradient(140deg, #f1e9dd, #cfb99b); }
-.stage[data-tint="finance"] { background: linear-gradient(140deg, #e8eafa, #a5b0e3); }
-.stage[data-tint="erp"] { background: linear-gradient(140deg, #dff1ec, #86c3b4); }
 
 /* Services menu under the header. */
 .mega { visibility: hidden; opacity: 0; }

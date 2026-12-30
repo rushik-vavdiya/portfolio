@@ -1,13 +1,6 @@
-import { usePortfolio } from '../../hooks/usePortfolio.js'
 import { cn } from '../../utils/cn.js'
-import { themeVars } from '../../utils/theme.js'
 
-// An area on the deep field. It uses the dark palette in both themes, with the view's own light accent.
-export default function Deep({ as: Element = 'div', className, style, children, ...props }) {
-  const { config, mode } = usePortfolio()
-  return (
-    <Element data-theme="dark" className={cn('deep', className)} style={{ ...themeVars(config.theme[mode], 'dark'), ...style }} {...props}>
-      {children}
-    </Element>
-  )
+// A top-level band such as the header, a page opening or the footer. It uses the page's own background.
+export default function Deep({ as: Element = 'div', className, children, ...props }) {
+  return <Element className={cn('deep', className)} {...props}>{children}</Element>
 }

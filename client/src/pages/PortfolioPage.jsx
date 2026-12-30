@@ -49,7 +49,7 @@ export default function PortfolioPage({ pageId }) {
       {!hasHeading && <h1 className="sr-only">{isHome ? name : label}</h1>}
       {visible.map((id, i) => (
         // The first section of an inner page provides that page's h1.
-        <PageContext.Provider key={id} value={{ isHome, isTitle: !isHome && i === 0, shaded: i % 2 === 1, defer: i > 1 }}>
+        <PageContext.Provider key={id} value={{ isHome, isTitle: !isHome && i === 0, defer: i > 1 }}>
           <LazySection id={id} eager={i < 2} />
         </PageContext.Provider>
       ))}

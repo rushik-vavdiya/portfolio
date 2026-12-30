@@ -31,7 +31,7 @@ const combo = (id, name, deep, light, dark) => ({
   dark: { accent: dark, accentSoft: softDark(dark) },
 })
 
-// `deep` fills the header, page openings and footer. The first accent is used on light areas, the second on deep ones.
+// `deep` tints the backgrounds and lines. The first accent is used in the light theme, the second in the dark one.
 export const palettes = [
   combo('navy', 'Navy and blue', '#0e1a33', '#2451d1', '#8fb2ff'),
   combo('emerald', 'Emerald and mint', '#143b2d', '#1d5a45', '#6fc3a1'),

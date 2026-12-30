@@ -29,7 +29,7 @@ export default function Header() {
   useEffect(() => setOpen(false), [pathname])
 
   return (
-    <Deep as="header" className="sticky top-0 z-40 shadow-[0_1px_0_var(--deep)]">
+    <Deep as="header" className="sticky top-0 z-40 shadow-[0_1px_0_var(--line)]">
       <Container className="flex h-(--header-height) items-center justify-between gap-2 min-[360px]:gap-4">
         <Link to="/" onClick={close} className="group flex min-h-11 min-w-0 items-center gap-2 text-ink min-[360px]:gap-3">
           <LogoMark brand={brand} className="size-9 min-[360px]:size-10" />

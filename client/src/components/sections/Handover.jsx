@@ -8,7 +8,7 @@ import Subheading from '../common/Subheading.jsx'
 export default function Handover() {
   const { content } = usePortfolio()
   return (
-    <Section id="handover" deep>
+    <Section id="handover">
       <ul className="grid gap-grid sm:grid-cols-2 lg:grid-cols-3">
         {content.handover.map((item, i) => (
           <Reveal as="li" key={i} delay={(i % 3) * 80} className="card card-pad">

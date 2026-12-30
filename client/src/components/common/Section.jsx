@@ -29,9 +29,9 @@ function Opening({ id, label, heading, lead, action, extra }) {
 }
 
 // Every section shares this frame. Its label, title and intro come from the editable copy.
-// `split` keeps the heading in view beside a long list. `wide` puts the title left and the intro right. `deep` puts the section on the deep field.
-export default function Section({ id, title, intro, children, action, extra, split = false, wide = false, deep = false }) {
-  const { isTitle, shaded, defer } = useContext(PageContext)
+// `split` keeps the heading in view beside a long list. `wide` puts the title left and the intro right.
+export default function Section({ id, title, intro, children, action, extra, split = false, wide = false }) {
+  const { isTitle, defer } = useContext(PageContext)
   const { content, mode } = usePortfolio()
   const text = content.copy.sections[id]?.[mode] ?? {}
   const heading = text.title || title
@@ -46,9 +46,8 @@ export default function Section({ id, title, intro, children, action, extra, spl
     )
   }
 
-  const Frame = deep ? Deep : 'section'
   return (
-    <Frame {...(deep && { as: 'section' })} id={id} aria-labelledby={`${id}-title`} className={cn('overflow-x-clip', !deep && shaded && 'bg-sunken', defer && 'defer-render')}>
+    <section id={id} aria-labelledby={`${id}-title`} className={cn('overflow-x-clip', defer && 'defer-render')}>
       <Container className={cn('py-section', split && 'grid gap-10 lg:grid-cols-12 lg:gap-12')}>
         <Reveal className={split ? 'lg:sticky lg:top-28 lg:col-span-4 lg:self-start' : wide ? 'grid items-end gap-6 lg:grid-cols-12 lg:gap-12' : 'mx-auto flex max-w-3xl flex-col items-center text-center'}>
           <div className={wide ? 'max-w-2xl lg:col-span-7' : undefined}>
@@ -65,6 +64,6 @@ export default function Section({ id, title, intro, children, action, extra, spl
         </Reveal>
         <div className={split ? 'min-w-0 lg:col-span-8' : 'mt-10 sm:mt-14'}>{children}</div>
       </Container>
-    </Frame>
+    </section>
   )
 }

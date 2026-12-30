@@ -13,7 +13,7 @@ export default function Flow() {
   const done = `${((active + 0.5) / steps.length) * 100}%`
 
   return (
-    <Section id="flow" deep>
+    <Section id="flow">
       <div className="relative">
         <span aria-hidden="true" className="stitch absolute inset-x-0 top-[1.3125rem] hidden opacity-30 lg:block" />
         <span aria-hidden="true" className="flow-thread stitch absolute inset-x-0 top-[1.3125rem] hidden lg:block" style={{ clipPath: `inset(0 calc(100% - ${done}) 0 0)` }} />
