@@ -6,11 +6,11 @@ import { icons } from '../common/icons.js'
 import Reveal from '../common/Reveal.jsx'
 import Section from '../common/Section.jsx'
 import Subheading from '../common/Subheading.jsx'
-import ProcessWindow from './ProcessWindow.jsx'
+import ProcessScene from './ProcessScene.jsx'
 
 const fallback = ['search', 'pen', 'code', 'shield', 'rocket', 'support']
 
-// One product is built in front of the visitor as the stages play. CSS does the timing: the end of a hidden
+// Each stage plays its own picture. CSS does the timing: the end of a hidden
 // animation moves to the next stage, so there are no timers, and everything waits while it is off screen.
 export default function Process() {
   const { content } = usePortfolio()
@@ -27,7 +27,7 @@ export default function Process() {
           <span aria-hidden="true" key={active} className="proc-timer" onAnimationEnd={() => setCurrent((active + 1) % steps.length)} />
 
           <div className="min-w-0 lg:order-2 lg:col-span-7">
-            <ProcessWindow stage={active % 6} notes={steps[0]?.tasks ?? []} />
+            <ProcessScene icon={steps[active]?.icon} index={active} />
             {/* Every caption is in the same cell, so the height never jumps. */}
             <div className="mt-6 grid">
               {steps.map((step, i) => (

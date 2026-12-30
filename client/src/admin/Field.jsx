@@ -21,7 +21,7 @@ function choices(path, projects) {
   if (path[0] === 'copy') return null
   if (key === 'scene' && path[0] === 'services') return [['store', 'Online shop'], ['redesign', 'Old page to new page'], ['code', 'Code editor'], ['checkout', 'Cart and payment'], ['market', 'Market stalls'], ['stack', 'Three layers'], ['website', 'Website and phone'], ['booking', 'Calendar and route'], ['business', 'Dashboard'], ['reports', 'Chart and table'], ['connect', 'Connected services'], ['chat', 'Chatbot'], ['live', 'Live update'], ['speed', 'Speed gauge'], ['care', 'Shield and checks']]
   if (key === 'scene') return [['store', 'Online shop'], ['booking', 'Calendar and route'], ['business', 'Dashboard'], ['connect', 'Connected services']]
-  if (key === 'demo') return [['', 'Shield'], ['race', 'Two people booking at once'], ['tests', 'Tests passing'], ['apps', 'Apps sharing one codebase'], ['live', 'Web app and API']]
+  if (key === 'demo') return [['', 'Shield'], ['race', 'Two people booking at once'], ['tests', 'Tests passing'], ['apps', 'Apps sharing one codebase'], ['live', 'Web app and API'], ['payment', 'Payment checked twice'], ['trade', 'Trade documents and languages']]
   if (key === 'visual') return [['booking', 'Booking'], ['commerce', 'Commerce'], ['erp', 'Dashboard'], ['finance', 'Finance']]
   if (key === 'activeMode') return [['job', 'Full-time'], ['freelance', 'Freelance']]
   if (key === 'defaultScheme') return [['light', 'Light'], ['dark', 'Dark']]

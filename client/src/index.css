@@ -377,7 +377,7 @@ html[data-theme="dark"] {
 .lp-car { offset-distance: 80%; }
 
 /* "How I work". The resting styles show a finished stage, which is what reduced motion gets. */
-.proc { --proc-time: 5s; position: relative; }
+.proc { --proc-time: 6s; position: relative; }
 /* Nothing to see: its animation ending is what moves on to the next stage. */
 .proc-timer { position: absolute; width: 0; height: 0; }
 .proc-marker { position: absolute; inset: 0 0 auto; height: 4.5rem; border: 1px solid var(--line); border-radius: var(--radius-xl); background: var(--card); box-shadow: var(--elevation-2); }
@@ -387,25 +387,13 @@ html[data-theme="dark"] {
 [data-state="next"] .proc-output { opacity: 0.55; }
 .proc-caption:not([data-on]) { visibility: hidden; }
 
-/* The window: notes, then outlines, then the real blocks, then tests, launch and updates. */
-.pw-block { min-height: 0; border: 1px solid var(--line-strong); border-radius: var(--radius-md); background: var(--card); }
-.pw[data-stage="0"] .pw-block { opacity: 0.15; border-style: dashed; background: transparent; }
-.pw[data-stage="1"] .pw-block { border: 1.5px dashed var(--accent); background: transparent; }
-.pw-bar { border-radius: 4px 4px 0 0; background: var(--accent); transform-origin: bottom; }
-.pw-line { height: 0.5rem; border-radius: 9999px; background: var(--line-strong); }
-.pw:is([data-stage="0"], [data-stage="1"]) :is(.pw-bar, .pw-line) { opacity: 0; transform: scaleY(0); }
-.pw-note { max-width: 9rem; flex: 1; border-radius: var(--radius-md); border-top: 4px solid var(--accent); background: var(--card); box-shadow: var(--elevation-2); padding: 0.875rem 0.75rem; font-size: 0.8125rem; line-height: 1.35; font-weight: 600; color: var(--ink); rotate: calc((var(--n) - 1) * 4deg); }
-.pw:not([data-stage="0"]) .pw-note { opacity: 0; transform: translateY(2rem) scale(0.6); }
-.pw:not([data-stage="3"]) .pw-test { opacity: 0; visibility: hidden; }
-.pw-scan { position: absolute; inset: 0; }
-.pw-scan > span { display: block; height: 2px; background: var(--success); box-shadow: 0 0 18px 4px color-mix(in srgb, var(--success) 45%, transparent); }
-.pw-tick, .pw-bug { position: absolute; display: flex; width: 1.75rem; height: 1.75rem; align-items: center; justify-content: center; border-radius: 9999px; background: var(--success); color: var(--paper); }
-.pw-bug { left: 40%; top: 45%; background: var(--danger); opacity: 0; }
-.pw-rocket { position: absolute; right: 1.5rem; bottom: 1.5rem; display: flex; width: 3.5rem; height: 3.5rem; align-items: center; justify-content: center; border-radius: 9999px; background: var(--accent); color: var(--on-accent); box-shadow: var(--elevation-3); }
-.pw:not([data-stage="4"]) .pw-rocket { opacity: 0; transform: translateY(4rem) scale(0.5); }
-.pw-toast { position: absolute; right: 1rem; top: 1rem; display: flex; align-items: center; gap: 0.5rem; border: 1px solid var(--line-strong); border-radius: var(--radius-md); background: var(--card); box-shadow: var(--elevation-3); padding: 0.625rem 0.875rem; font-size: 0.8125rem; font-weight: 600; color: var(--ink); }
-.pw:not([data-stage="5"]) .pw-toast { opacity: 0; transform: translateX(2rem); }
-.pw:not([data-stage="4"], [data-stage="5"]) .pw-live { opacity: 0; }
+/* Stage scenes. */
+.ps-box { border: 1px solid var(--line-strong); border-radius: var(--radius-md); background: var(--card); }
+.ps-write { display: block; transform-origin: left; }
+.ps-draw { stroke-dasharray: 1; }
+.ps-ripple, .ps-request { opacity: 0; }
+.ps-beat { stroke-dasharray: 1; }
+
 
 /* Evidence demonstrations. */
 .pf-box { border: 1px solid var(--line-strong); border-radius: var(--radius-md); background: var(--card); }
@@ -416,6 +404,8 @@ html[data-theme="dark"] {
 .pf-back { transform: translateX(100%); }
 .pf-back::after { right: auto; left: 0; }
 .pf-ring { opacity: 0; }
+/* Without motion only the first language shows, so the names never overlap. */
+.pf-language + .pf-language { opacity: 0; }
 
 /* The contact panel in the footer. */
 .footer-panel { background: radial-gradient(circle at 85% 0%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 55%), var(--card); }
@@ -542,16 +532,21 @@ html[data-theme="dark"] {
   .proc-caption { opacity: 0; transform: translateY(12px); transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s; }
   .proc-caption[data-on] { opacity: 1; transform: none; transition: opacity 0.4s ease 0.15s, transform 0.5s var(--ease) 0.15s; }
   .proc-caption[data-on] .proc-task { animation: enter 0.45s var(--ease) calc(0.4s + var(--n) * 0.5s) backwards; }
-  .pw :is(.pw-block, .pw-bar, .pw-line) { transition: opacity 0.5s ease calc(var(--n, 0) * 90ms), transform 0.6s var(--ease) calc(var(--n, 0) * 90ms), background-color 0.4s ease calc(var(--n, 0) * 90ms); }
-  .pw :is(.pw-note, .pw-rocket, .pw-toast, .pw-live, .pw-test) { transition: opacity 0.4s ease, transform 0.6s var(--ease), visibility 0.4s; }
-  .pw[data-stage="0"] .pw-note { animation: s-pop 0.5s var(--ease) calc(var(--n) * 0.35s) backwards; }
-  .pw[data-stage="3"] .pw-scan { animation: pw-scan 2.2s ease-in-out infinite; }
-  .pw[data-stage="3"] .pw-bug { animation: pw-bug 2.4s ease 0.3s both; }
-  .pw[data-stage="3"] .pw-tick { animation: s-pop 0.4s var(--ease) calc(2.4s + var(--n) * 0.35s) backwards; }
-  .pw[data-stage="4"] .pw-rocket { animation: pw-hover 1.6s ease-in-out 0.6s infinite; }
-  .pw[data-stage="5"] .pw-bar { animation: pw-grow 2.4s ease-in-out calc(var(--n) * 0.15s) infinite; }
-  .pw-pulse { animation: proc-blink 1.4s ease-in-out infinite; }
-  .proc:not([data-playing]) :is(.proc-timer, .pw-scan, .pw-bug, .pw-tick, .pw-rocket, .pw-bar, .pw-pulse, .pw-note, .proc-task) { animation-play-state: paused; }
+  .ps-say { animation: enter 0.45s var(--ease) backwards; }
+  .ps-pop { animation: s-pop 0.45s var(--ease) backwards; }
+  .ps-write { animation: ps-grow 0.8s ease-out backwards; }
+  .ps-drop { animation: s-drop 0.6s var(--ease) backwards; }
+  .ps-draw { animation: s-draw 0.7s ease-in-out backwards; }
+  .ps-slide { animation: ps-slide 0.6s var(--ease) backwards; }
+  .ps-request { animation: ps-request 2.4s ease-in-out 1.2s infinite; }
+  .ps-press { animation: ps-press 3s ease 0.2s infinite; }
+  .ps-ripple { animation: ps-ripple 3s ease-out 0.2s infinite; }
+  .ps-bug { animation: ps-bug 1.2s var(--ease) backwards; }
+  .ps-shake { animation: ps-shake 0.6s ease backwards; }
+  .ps-type { animation: s-wipe 0.5s steps(14) backwards; }
+  .ps-launch { animation: ps-launch 1.6s cubic-bezier(0.5, -0.3, 0.3, 1) 2.6s backwards; }
+  .ps-beat { animation: ps-beat 2.4s linear infinite; }
+  .proc:not([data-playing]) :is(.proc-timer, .proc-task, .ps *) { animation-play-state: paused; }
 
   /* One shared length keeps the parts of each demonstration in step. Transform, opacity and one clip. */
   .pf :is(.pf-a, .pf-b, .pf-a-result, .pf-b-result, .pf-lock, .pf-run, .pf-pass, .pf-app, .pf-crm) { animation: 6s var(--ease) infinite; }
@@ -561,6 +556,12 @@ html[data-theme="dark"] {
   .pf :is(.pf-b-result, .pf-pass) { animation-name: pf-lost; }
   .pf :is(.pf-lock, .pf-crm) { animation-name: pf-lock; }
   .pf .pf-run { animation-name: pf-run; animation-timing-function: linear; }
+  .pf :is(.pf-check-1, .pf-check-2, .pf-check-3, .pf-paper) { animation: 6s var(--ease) infinite; }
+  .pf .pf-check-1 { animation-name: pf-first; }
+  .pf .pf-check-2 { animation-name: pf-won; }
+  .pf .pf-check-3 { animation-name: pf-lost; }
+  .pf .pf-paper { animation-name: pf-paper; animation-delay: calc(var(--n) * 0.3s); animation-fill-mode: backwards; }
+  .pf .pf-language { animation: pf-language 6s ease calc(var(--n) * 2s) infinite backwards; }
   .pf .pf-app { animation-name: pf-app; animation-delay: calc(var(--n) * 0.25s); }
   .pf .pf-send { animation: pf-send 2s linear infinite; }
   .pf .pf-back { animation: pf-back 2s linear 1s infinite; }
@@ -701,10 +702,15 @@ html[data-theme="dark"] {
 @keyframes lp-on4 { 0%, 70% { opacity: 0; } 73%, 94% { opacity: 1; } 98%, 100% { opacity: 0; } }
 @keyframes lp-knob4 { 0%, 70% { transform: translateX(-16px); } 73%, 94% { transform: none; } 98%, 100% { transform: translateX(-16px); } }
 @keyframes proc-time { to { visibility: visible; } }
-@keyframes pw-scan { 0%, 100% { transform: none; } 50% { transform: translateY(calc(100% - 2px)); } }
-@keyframes pw-bug { 0% { opacity: 0; transform: scale(0.3); } 20%, 60% { opacity: 1; transform: none; } 70% { opacity: 1; transform: scale(1.3); } 100% { opacity: 0; transform: scale(0.2); } }
-@keyframes pw-hover { 50% { transform: translateY(-10px); } }
-@keyframes pw-grow { 50% { transform: scaleY(0.75); } }
+@keyframes ps-grow { from { transform: scaleX(0); } }
+@keyframes ps-slide { from { opacity: 0; transform: translateX(-40px); } }
+@keyframes ps-request { 0% { opacity: 1; transform: none; } 45%, 55% { opacity: 1; transform: translateY(100%); } 100% { opacity: 1; transform: none; } }
+@keyframes ps-press { 8%, 20% { transform: scale(0.93); } 14%, 26% { transform: none; } }
+@keyframes ps-ripple { 0%, 19% { opacity: 0; transform: none; } 22% { opacity: 1; } 45%, 100% { opacity: 0; transform: scale(1.35, 1.8); } }
+@keyframes ps-bug { from { opacity: 0; transform: translate(70px, -30px) rotate(90deg); } }
+@keyframes ps-shake { 0% { opacity: 0; } 25% { opacity: 1; transform: translateX(-9px); } 50% { transform: translateX(7px); } 75% { transform: translateX(-4px); } }
+@keyframes ps-launch { from { transform: translateY(150px); } }
+@keyframes ps-beat { from { stroke-dashoffset: 1; } 70%, 100% { stroke-dashoffset: 0; } }
 @keyframes proc-ping { from { opacity: 0.7; transform: none; } to { opacity: 0; transform: scale(1.6); } }
 @keyframes proc-blink { 50% { opacity: 0.25; } }
 @keyframes pf-a { 0% { opacity: 0; transform: translateX(-24px); } 10%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
@@ -713,6 +719,9 @@ html[data-theme="dark"] {
 @keyframes pf-lost { 0%, 50% { opacity: 0; transform: translateY(6px); } 57%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
 @keyframes pf-lock { 0%, 22% { opacity: 0; transform: scale(0.3); } 28% { opacity: 1; transform: scale(1.2); } 33%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
 @keyframes pf-run { 0%, 6% { clip-path: inset(0 0 100% 0); } 50%, 92% { clip-path: inset(0); opacity: 1; } 100% { clip-path: inset(0); opacity: 0; } }
+@keyframes pf-first { 0%, 4% { opacity: 0; transform: scale(0.3); } 10%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes pf-paper { 0% { opacity: 0; transform: translateY(24px) rotate(-6deg); } 12%, 90% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-10px); } }
+@keyframes pf-language { 0% { opacity: 0; transform: translateY(8px); } 5%, 29% { opacity: 1; transform: none; } 34%, 100% { opacity: 0; transform: translateY(-8px); } }
 @keyframes pf-app { 0%, 20%, 100% { transform: none; } 10% { transform: translateY(-5px); } }
 @keyframes pf-send { from { transform: translateX(-100%); } to { transform: translateX(35%); } }
 @keyframes pf-back { from { transform: translateX(100%); } to { transform: translateX(-35%); } }

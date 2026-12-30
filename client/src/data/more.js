@@ -83,8 +83,8 @@ export const proof = {
   ],
   freelance: [
     { claim: 'You can try it yourself', demo: 'live', evidence: 'GoCruze is online. Browse the cars and follow the booking from start to finish.', project: 'gocruze' },
-    { claim: 'Payments are checked twice', evidence: 'Razorpay confirms a payment, and the server verifies it before any order is created.', project: 'orla' },
-    { claim: 'It fits how a trade works', evidence: 'Job cards, GST invoices, wages and stitch files, in English, Gujarati and Hindi.', project: 'embroidery-erp' },
+    { claim: 'Payments are checked twice', demo: 'payment', evidence: 'Razorpay confirms a payment, and the server verifies it before any order is created.', project: 'orla' },
+    { claim: 'It fits how a trade works', demo: 'trade', evidence: 'Job cards, GST invoices, wages and stitch files, in English, Gujarati and Hindi.', project: 'embroidery-erp' },
     { claim: 'Your figures stay right', demo: 'tests', evidence: '30 automated tests check balances, loan schedules, bills and invoices each time they are run.', project: 'hisabflow' },
   ],
 }
