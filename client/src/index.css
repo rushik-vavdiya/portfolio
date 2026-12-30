@@ -338,11 +338,6 @@ html[data-theme="dark"] {
 
 /* ---------- Motion. Transform, opacity and small clips only. ---------- */
 
-.scroll-progress { transform: translateX(-100%); }
-@supports (animation-timeline: scroll()) {
-  .scroll-progress { animation: pull-thread linear both; animation-timeline: scroll(root block); }
-}
-
 /* Founder hero: three rows joined by threads. --p runs from 0 to 1 as each lane finishes. */
 .lanes { --p: 1; }
 .lane-caption { font-size: 17px; font-weight: 500; fill: var(--faint); }
@@ -382,23 +377,35 @@ html[data-theme="dark"] {
 .lp-car { offset-distance: 80%; }
 
 /* "How I work". The resting styles show a finished stage, which is what reduced motion gets. */
-.proc { --proc-time: 5s; }
-.proc-node { display: flex; width: 2.75rem; height: 2.75rem; align-items: center; justify-content: center; position: relative; border: 1px solid var(--line-strong); border-radius: 9999px; background: var(--card); color: var(--faint); }
+.proc { --proc-time: 5s; position: relative; }
+/* Nothing to see: its animation ending is what moves on to the next stage. */
+.proc-timer { position: absolute; width: 0; height: 0; }
+.proc-marker { position: absolute; inset: 0 0 auto; height: 4.5rem; border: 1px solid var(--line); border-radius: var(--radius-xl); background: var(--card); box-shadow: var(--elevation-2); }
+.proc-node { display: flex; flex-shrink: 0; width: 2.75rem; height: 2.75rem; align-items: center; justify-content: center; border: 1px solid var(--line-strong); border-radius: var(--radius-lg); background: var(--paper); color: var(--faint); }
 [data-state="done"] .proc-node { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
 [data-state="now"] .proc-node { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
-.proc-node::after { content: ""; position: absolute; inset: -1px; border: 2px solid var(--accent); border-radius: inherit; opacity: 0; }
-/* The thread from one stage to the next. */
-.proc-link { position: absolute; top: calc(1.375rem - 1px); left: calc(50% + 1.5rem); width: calc(100% - 3rem); height: 2px; overflow: hidden; background: var(--line-strong); }
-.proc-link > span, .proc-bar > span, .proc-timer { display: block; height: 100%; background: var(--accent); transform-origin: left; }
-.proc-link > span { transform: scaleX(0); }
-[data-state="done"] .proc-link > span { transform: none; }
-.proc-timer { position: absolute; inset: 0 0 auto; height: 3px; transform: scaleX(0); }
-.proc-dot { width: 0.5rem; height: 0.5rem; border-radius: 9999px; background: var(--success); }
-.proc-panel:not([data-on]) { visibility: hidden; }
-.proc-wait, .proc-tick { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
-.proc-wait { opacity: 0; color: var(--accent); }
-.proc-tick { border-radius: 9999px; background: var(--accent); color: var(--on-accent); }
-.proc-bar { display: block; height: 2px; margin: 0.5rem 0 0 2rem; overflow: hidden; border-radius: 9999px; background: var(--line); }
+[data-state="next"] .proc-output { opacity: 0.55; }
+.proc-caption:not([data-on]) { visibility: hidden; }
+
+/* The window: notes, then outlines, then the real blocks, then tests, launch and updates. */
+.pw-block { min-height: 0; border: 1px solid var(--line-strong); border-radius: var(--radius-md); background: var(--card); }
+.pw[data-stage="0"] .pw-block { opacity: 0.15; border-style: dashed; background: transparent; }
+.pw[data-stage="1"] .pw-block { border: 1.5px dashed var(--accent); background: transparent; }
+.pw-bar { border-radius: 4px 4px 0 0; background: var(--accent); transform-origin: bottom; }
+.pw-line { height: 0.5rem; border-radius: 9999px; background: var(--line-strong); }
+.pw:is([data-stage="0"], [data-stage="1"]) :is(.pw-bar, .pw-line) { opacity: 0; transform: scaleY(0); }
+.pw-note { max-width: 9rem; flex: 1; border-radius: var(--radius-md); border-top: 4px solid var(--accent); background: var(--card); box-shadow: var(--elevation-2); padding: 0.875rem 0.75rem; font-size: 0.8125rem; line-height: 1.35; font-weight: 600; color: var(--ink); rotate: calc((var(--n) - 1) * 4deg); }
+.pw:not([data-stage="0"]) .pw-note { opacity: 0; transform: translateY(2rem) scale(0.6); }
+.pw:not([data-stage="3"]) .pw-test { opacity: 0; visibility: hidden; }
+.pw-scan { position: absolute; inset: 0; }
+.pw-scan > span { display: block; height: 2px; background: var(--success); box-shadow: 0 0 18px 4px color-mix(in srgb, var(--success) 45%, transparent); }
+.pw-tick, .pw-bug { position: absolute; display: flex; width: 1.75rem; height: 1.75rem; align-items: center; justify-content: center; border-radius: 9999px; background: var(--success); color: var(--paper); }
+.pw-bug { left: 40%; top: 45%; background: var(--danger); opacity: 0; }
+.pw-rocket { position: absolute; right: 1.5rem; bottom: 1.5rem; display: flex; width: 3.5rem; height: 3.5rem; align-items: center; justify-content: center; border-radius: 9999px; background: var(--accent); color: var(--on-accent); box-shadow: var(--elevation-3); }
+.pw:not([data-stage="4"]) .pw-rocket { opacity: 0; transform: translateY(4rem) scale(0.5); }
+.pw-toast { position: absolute; right: 1rem; top: 1rem; display: flex; align-items: center; gap: 0.5rem; border: 1px solid var(--line-strong); border-radius: var(--radius-md); background: var(--card); box-shadow: var(--elevation-3); padding: 0.625rem 0.875rem; font-size: 0.8125rem; font-weight: 600; color: var(--ink); }
+.pw:not([data-stage="5"]) .pw-toast { opacity: 0; transform: translateX(2rem); }
+.pw:not([data-stage="4"], [data-stage="5"]) .pw-live { opacity: 0; }
 
 /* Evidence demonstrations. */
 .pf-box { border: 1px solid var(--line-strong); border-radius: var(--radius-md); background: var(--card); }
@@ -529,27 +536,22 @@ html[data-theme="dark"] {
   .loop .lp-on-4 { animation-name: lp-on4; }
   .loop .lp-knob-4 { animation-name: lp-knob4; }
 
-  /* Each task waits, fills and ticks in turn, then the stage hands over its output. */
-  [data-state="now"] .proc-link > span { animation: proc-fill var(--proc-time) linear forwards; }
-  [data-state="now"] .proc-node::after { animation: proc-ping 1.8s ease-out infinite; }
-  .proc-timer { animation: proc-fill var(--proc-time) linear forwards; }
-  .proc-dot { animation: proc-blink 1.4s ease-in-out infinite; }
-  .proc-panel { opacity: 0; }
-  .proc-panel[data-on] { opacity: 1; transition: opacity 0.35s ease; }
-  .proc-panel[data-on] {
-    .proc-copy { animation: enter 0.5s var(--ease) backwards; }
-    .proc-task { animation: fade 0.3s ease calc(var(--n) * 1.1s) backwards; }
-    .proc-bar > span { animation: proc-fill 1s ease-in-out calc(0.2s + var(--n) * 1.1s) backwards; }
-    .proc-wait { animation: proc-hold 1.2s linear calc(var(--n) * 1.1s) backwards; }
-    .proc-wait > svg { animation: proc-spin 0.8s linear infinite; }
-    .proc-tick { animation: s-pop 0.35s var(--ease) calc(1.2s + var(--n) * 1.1s) backwards; }
-    .proc-output { animation: enter 0.5s var(--ease) 3.6s backwards; }
-  }
-  /* Off screen, everything waits. The stage text is left out, so it never stops half faded. */
-  .proc:not([data-playing]) {
-    .proc-node::after,
-    :is(.proc-link > span, .proc-timer, .proc-dot, .proc-task, .proc-bar > span, .proc-wait, .proc-wait > svg, .proc-tick, .proc-output) { animation-play-state: paused; }
-  }
+  /* Only transform and opacity move, so changing stage stays smooth. */
+  .proc-timer { animation: proc-time var(--proc-time) linear forwards; }
+  .proc-marker { transition: transform 0.6s var(--ease); }
+  .proc-caption { opacity: 0; transform: translateY(12px); transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s; }
+  .proc-caption[data-on] { opacity: 1; transform: none; transition: opacity 0.4s ease 0.15s, transform 0.5s var(--ease) 0.15s; }
+  .proc-caption[data-on] .proc-task { animation: enter 0.45s var(--ease) calc(0.4s + var(--n) * 0.5s) backwards; }
+  .pw :is(.pw-block, .pw-bar, .pw-line) { transition: opacity 0.5s ease calc(var(--n, 0) * 90ms), transform 0.6s var(--ease) calc(var(--n, 0) * 90ms), background-color 0.4s ease calc(var(--n, 0) * 90ms); }
+  .pw :is(.pw-note, .pw-rocket, .pw-toast, .pw-live, .pw-test) { transition: opacity 0.4s ease, transform 0.6s var(--ease), visibility 0.4s; }
+  .pw[data-stage="0"] .pw-note { animation: s-pop 0.5s var(--ease) calc(var(--n) * 0.35s) backwards; }
+  .pw[data-stage="3"] .pw-scan { animation: pw-scan 2.2s ease-in-out infinite; }
+  .pw[data-stage="3"] .pw-bug { animation: pw-bug 2.4s ease 0.3s both; }
+  .pw[data-stage="3"] .pw-tick { animation: s-pop 0.4s var(--ease) calc(2.4s + var(--n) * 0.35s) backwards; }
+  .pw[data-stage="4"] .pw-rocket { animation: pw-hover 1.6s ease-in-out 0.6s infinite; }
+  .pw[data-stage="5"] .pw-bar { animation: pw-grow 2.4s ease-in-out calc(var(--n) * 0.15s) infinite; }
+  .pw-pulse { animation: proc-blink 1.4s ease-in-out infinite; }
+  .proc:not([data-playing]) :is(.proc-timer, .pw-scan, .pw-bug, .pw-tick, .pw-rocket, .pw-bar, .pw-pulse, .pw-note, .proc-task) { animation-play-state: paused; }
 
   /* One shared length keeps the parts of each demonstration in step. Transform, opacity and one clip. */
   .pf :is(.pf-a, .pf-b, .pf-a-result, .pf-b-result, .pf-lock, .pf-run, .pf-pass, .pf-app, .pf-crm) { animation: 6s var(--ease) infinite; }
@@ -698,11 +700,13 @@ html[data-theme="dark"] {
 @keyframes lp-signal4 { 0%, 62% { offset-distance: 0%; opacity: 0; } 63% { opacity: 1; } 70% { offset-distance: 100%; opacity: 1; } 71%, 100% { offset-distance: 100%; opacity: 0; } }
 @keyframes lp-on4 { 0%, 70% { opacity: 0; } 73%, 94% { opacity: 1; } 98%, 100% { opacity: 0; } }
 @keyframes lp-knob4 { 0%, 70% { transform: translateX(-16px); } 73%, 94% { transform: none; } 98%, 100% { transform: translateX(-16px); } }
-@keyframes proc-fill { from { transform: scaleX(0); } to { transform: none; } }
+@keyframes proc-time { to { visibility: visible; } }
+@keyframes pw-scan { 0%, 100% { transform: none; } 50% { transform: translateY(calc(100% - 2px)); } }
+@keyframes pw-bug { 0% { opacity: 0; transform: scale(0.3); } 20%, 60% { opacity: 1; transform: none; } 70% { opacity: 1; transform: scale(1.3); } 100% { opacity: 0; transform: scale(0.2); } }
+@keyframes pw-hover { 50% { transform: translateY(-10px); } }
+@keyframes pw-grow { 50% { transform: scaleY(0.75); } }
 @keyframes proc-ping { from { opacity: 0.7; transform: none; } to { opacity: 0; transform: scale(1.6); } }
 @keyframes proc-blink { 50% { opacity: 0.25; } }
-@keyframes proc-hold { from, to { opacity: 1; } }
-@keyframes proc-spin { to { transform: rotate(360deg); } }
 @keyframes pf-a { 0% { opacity: 0; transform: translateX(-24px); } 10%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
 @keyframes pf-b { 0% { opacity: 0; transform: translateX(24px); } 10%, 40% { opacity: 1; transform: none; } 43% { transform: translateX(-8px); } 46% { transform: translateX(6px); } 49% { transform: translateX(-3px); } 52%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
 @keyframes pf-won { 0%, 24% { opacity: 0; transform: translateY(6px); } 30%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
@@ -716,7 +720,6 @@ html[data-theme="dark"] {
 @keyframes hoop-in { from { opacity: 0; transform: scale(0.9) rotate(-10deg); } }
 @keyframes page-enter { from { opacity: 0; transform: translateY(14px); } }
 @keyframes fade-in { from { opacity: 0; transform: translateY(6px); } }
-@keyframes pull-thread { from { transform: translateX(-100%); } to { transform: none; } }
 
 @utility bg-grid {
   background-image:
@@ -733,7 +736,7 @@ html[data-theme="dark"] {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *:not(.scroll-progress), *::before, *::after {
+  *, *::before, *::after {
     transition-duration: 0.01ms !important;
     transition-delay: 0s !important;
     animation-duration: 0.01ms !important;

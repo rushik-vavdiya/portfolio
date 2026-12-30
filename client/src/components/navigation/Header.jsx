@@ -8,7 +8,6 @@ import CtaButton, { ctaVisible } from '../common/CtaButton.jsx'
 import Deep from '../common/Deep.jsx'
 import { Container } from '../common/Section.jsx'
 import ThemeToggle from '../common/ThemeToggle.jsx'
-import ScrollProgress from '../common/ScrollProgress.jsx'
 import { LogoMark, Wordmark } from '../common/Logo.jsx'
 import MobileMenu from './MobileMenu.jsx'
 import ServicesMenu from './ServicesMenu.jsx'
@@ -70,7 +69,6 @@ export default function Header() {
           </button>
         </div>
       </Container>
-      <ScrollProgress />
       <MobileMenu open={open} onClose={close} toggle={toggle} links={links} active={active} showResume={showResume} />
     </Deep>
   )
